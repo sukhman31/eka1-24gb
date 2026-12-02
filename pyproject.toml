@@ -1,0 +1,11 @@
+[project]
+name = "eka1-lab"
+version = "0.1.0"
+description = "Single-24GB W4A16-MoE quantization, vLLM patch, and voice-speed/branching serving for soketlabs/EKA-1"
+requires-python = ">=3.11"
+dependencies = [
+    "modal>=0.73.0",
+    "numpy>=1.26.0",
+    "safetensors>=0.4.5",
+    "torch>=2.5.0",
+]

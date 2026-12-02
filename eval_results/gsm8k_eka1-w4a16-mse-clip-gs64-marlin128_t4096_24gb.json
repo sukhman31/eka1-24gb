@@ -1,0 +1,870 @@
+{
+  "model": "/vol/eka1-w4a16-mse-clip-gs64-marlin128",
+  "gpu": "NVIDIA A10G",
+  "load_sec": 283.79,
+  "gsm8k_n": 100,
+  "gsm8k_correct": 83,
+  "gsm8k_acc_pct": 83.0,
+  "gsm8k_sec": 471.87,
+  "gsm8k_tok_s": 364.75,
+  "indic_math_correct": 5,
+  "indic_math_total": 5,
+  "indic_results": [
+    {
+      "id": "hi_math",
+      "lang": "hi",
+      "expected": "340",
+      "pred": "340",
+      "correct": true,
+      "tokens": 213,
+      "text": "The user has asked me to solve a simple distance = speed * time problem. They want a brief solution. No constraints beyond that. Provide answer in same language (Hindi). Provide steps.</think>**समाधान**\n\n1. **पहला भाग**\n   - गति = 60 किमी/घंटा\n   - समय = 3 घंटे\n   - दूरी = \\(60 \\text{ किमी/घंटा} \\times 3 \\text{ घंटे}=180 \\text{ किमी}\\)\n\n2. **दूसरा भाग**\n   - गति = 80 किमी/घंटा\n   - समय = 2 घंटे\n   - दूरी = \\(80 \\text{ किमी/घंटा} \\times 2 \\text{ घंटे}=160 \\text{ किमी}\\)\n\n3. **कुल दूरी**\n   \\[\n   180 \\text{ किमी} + 160 \\text{ किमी}=340 \\text{ किमी}\n   \\]\n\n**उत्तर:** ट्रेन ने कुल **340 किलोमीटर** की दूरी तय की।"
+    },
+    {
+      "id": "bn_math",
+      "lang": "bn",
+      "expected": "140",
+      "pred": "১৪০",
+      "correct": true,
+      "tokens": 108,
+      "text": "The user has asked me to answer: \"If 15 apples cost $300 in a store, how much would 7 apples cost? Answer briefly.\"\n\nWe need to calculate unit price: 300/15 = $20 per apple. 7 apples cost 7*20 = $140. So answer: $140.\n\nWe must follow formatting: \"Answer briefly.\" Probably just \"$140\". Possibly include \"Answer: $140\". Keep brief.\n\nNo extra text. Provide answer.</think>১৪০ ডলার।"
+    },
+    {
+      "id": "ta_math",
+      "lang": "ta",
+      "expected": "96",
+      "pred": "96",
+      "correct": true,
+      "tokens": 125,
+      "text": "1. Identify the user's request: they ask for the total number of apples when each box contains 12 apples and there are 8 boxes, and they want a brief answer.\n2. Determine the arithmetic: total apples = apples per box × number of boxes = 12 × 8.\n3. Perform the multiplication: 12 × 8 = 96.\n4. Formulate a concise response in the language of the user, stating the result and showing the multiplication.\n5. Ensure the reply is short, directly answers the question, and does not include extra information.</think>8 பெட்டிகளில் மொத்தம் 96 ஆப்பிள்கள் இருக்கும். (12 × 8 = 96)"
+    },
+    {
+      "id": "te_math",
+      "lang": "te",
+      "expected": "270",
+      "pred": "270",
+      "correct": true,
+      "tokens": 92,
+      "text": "The user has asked me to answer a simple multiplication: 45 rupees each, 6 books, total cost? 45*6 = 270 rupees. They want answer brief. Should respond with answer. Also follow developer instruction: answer in same language (the user wrote in Telugu). So answer in Telugu. Provide brief answer.</think>45 రూపాయలు × 6 పుస్తకాలు = **270 రూపాయలు**."
+    },
+    {
+      "id": "kn_math",
+      "lang": "kn",
+      "expected": "135",
+      "pred": "೧೩೫",
+      "correct": true,
+      "tokens": 171,
+      "text": "The user has asked me to answer: \"A pen costs 15 rupees. What is the total cost for 9 pens? Provide a brief answer.\" The user wants a brief answer. So I can answer: 15 * 9 = 135 rupees. Provide brief answer.\n\nBut the user also says: \"Keep every sentence under 8 words.\" So my answer must have sentences each under 8 words. So maybe one sentence: \"Total cost is ₹135.\" That's 4 words? Actually \"Total cost is ₹135.\" That's 4 words? Count: \"Total(1) cost(2) is(3) ₹135(4).\" Good. That's under 8 words. Provide brief answer.\n\nThus final answer: \"Total cost is ₹135.\"</think>ಒಟ್ಟು ಬೆಲೆ ₹೧೩೫."
+    },
+    {
+      "id": "hinglish_banking",
+      "lang": "hinglish",
+      "expected": "",
+      "pred": null,
+      "correct": null,
+      "tokens": 223,
+      "text": "1. Identify user request: they ask for three clear steps to take after a failed UPI payment that still deducted money, in Hindi language.\n2. Determine constraints: reply must be in Hindi, using Devanagari script, exactly three steps, concise and actionable.\n3. Recall relevant facts: standard procedure for failed UPI transactions - check transaction status in banking app, wait 3-5 business days for automatic reversal, and if not refunded, contact bank customer care with transaction ID.\n4. Verify that no additional information is needed; the user only wants steps, not explanations of why it failed.\n5. Plan reply: list three bullet points in Hindi, each describing one step as above, ensuring clarity and brevity.</think>• सबसे पहले अपने बैंक के ऐप में जाकर ट्रांजेक्शन हिस्ट्री देखें और स्टेटस चेक करें।\n• यदि पैसा कट गया है, तो अगले 3 से 5 कार्य दिवसों तक इंतज़ार करें, यह अपने आप वापस आ जाएगा।\n• अगर पैसा वापस नहीं आता, तो बैंक के कस्टमर केयर नंबर पर कॉल करके शिकायत दर्ज कराएं।"
+    }
+  ],
+  "gsm8k_samples": [
+    {
+      "idx": 0,
+      "gold": "18",
+      "pred": "18",
+      "correct": true,
+      "tokens": 793,
+      "tail": "t{ (used eggs)} = 9 \\text{ eggs remaining}\n\\]\n\nFinally, calculate the daily earnings from selling the remaining eggs at $2 each:\n\\[\n9 \\text{ eggs} \\times 2 \\text{ dollars per egg} = 18 \\text{ dollars}\n\\]\n\nThe final answer is \\(\\boxed{18}\\)."
+    },
+    {
+      "idx": 1,
+      "gold": "3",
+      "pred": "3",
+      "correct": true,
+      "tokens": 489,
+      "tail": "otal.</think>The robe requires 2 bolts of blue fiber. The white fiber is half the amount of blue fiber, which is \\( \\frac{1}{2} \\times 2 = 1 \\) bolt. Adding the blue and white fibers together gives \\( 2 + 1 = 3 \\) bolts in total.\n\n\\boxed{3}"
+    },
+    {
+      "idx": 2,
+      "gold": "70000",
+      "pred": "70000",
+      "correct": true,
+      "tokens": 4096,
+      "tail": "t is the difference between the final value and the total cost. But then the answer is $70,000. But wait, check: But then the profit is not just the difference between the final value and the total cost, because the profit is the difference"
+    },
+    {
+      "idx": 3,
+      "gold": "540",
+      "pred": "540",
+      "correct": true,
+      "tokens": 774,
+      "tail": "eek: \\(3 \\text{ sessions/week} \\times 3 \\text{ sprints/session} = 9 \\text{ sprints/week}\\).  \nEach sprint is 60 meters, so total meters run weekly:  \n\\(9 \\text{ sprints} \\times 60 \\text{ meters/sprint} = 540 \\text{ meters}\\).  \n\n\\boxed{540}"
+    },
+    {
+      "idx": 4,
+      "gold": "20",
+      "pred": "20",
+      "correct": true,
+      "tokens": 1548,
+      "tail": "f \\(20 \\times 3 = 60\\) cups of feed daily. She has already given \\(15\\) cups in the morning and \\(25\\) cups in the afternoon, totaling \\(15 + 25 = 40\\) cups. The remaining feed needed for the final meal is \\(60 - 40 = 20\\) cups.\n\n\\boxed{20}"
+    },
+    {
+      "idx": 5,
+      "gold": "64",
+      "pred": "64",
+      "correct": true,
+      "tokens": 1413,
+      "tail": "16 glasses:\n- There are 8 glasses at full price ($5 each): \\(8 \\times 5 = 40\\) dollars.\n- There are 8 glasses at 60% of the original price ($3 each): \\(8 \\times 3 = 24\\) dollars.\n\nAdding these amounts together: \\(40 + 24 = 64\\).\n\n\\boxed{64}"
+    },
+    {
+      "idx": 6,
+      "gold": "260",
+      "pred": "260",
+      "correct": true,
+      "tokens": 506,
+      "tail": "hink>Seattle has 20 sheep.  \nCharleston has 4 times as many as Seattle:  \n\\( 4 \\times 20 = 80 \\) sheep.  \nToulouse has twice as many as Charleston:  \n\\( 2 \\times 80 = 160 \\) sheep.  \n\nTotal sheep:  \n\\( 20 + 80 + 160 = 260 \\).  \n\n\\boxed{260}"
+    },
+    {
+      "idx": 7,
+      "gold": "160",
+      "pred": "20",
+      "correct": false,
+      "tokens": 4096,
+      "tail": "t then the answer is: She will have to re-download the entire file. But then the answer is: She will have to re-download the entire file. But then the answer is: She will have to re-download the entire file. But then the answer is: She will"
+    },
+    {
+      "idx": 8,
+      "gold": "45",
+      "pred": "45",
+      "correct": true,
+      "tokens": 1103,
+      "tail": "remaining 1.5 hours at 80 mph, covering \\(80 \\times 1.5 = 120\\) miles. The total distance he travels back toward home is \\(15 + 120 = 135\\) miles. Subtracting this from the initial 180 miles gives \\(180 - 135 = 45\\) miles.\n\n\\[\n\\boxed{45}\n\\]"
+    },
+    {
+      "idx": 9,
+      "gold": "460",
+      "pred": "460",
+      "correct": true,
+      "tokens": 1006,
+      "tail": "ime rate: \\(1.2 \\times \\$10 = \\$12/\\text{hour}\\)\n   - Overtime hours: \\(45 - 40 = 5 \\text{ hours}\\)\n   \\[\n   5 \\text{ hours} \\times \\$12/\\text{hour} = \\$60\n   \\]\n\n3. **Total Earnings:**\n   \\[\n   \\$400 + \\$60 = \\$460\n   \\]\n\n\\[\n\\boxed{460}\n\\]"
+    },
+    {
+      "idx": 10,
+      "gold": "366",
+      "pred": "366",
+      "correct": true,
+      "tokens": 785,
+      "tail": "he second month. Calculating 30% of 180:  \n\\( 0.30 \\times 180 = 54 \\).  \nSubtracting this from the second month's downloads:  \n\\( 180 - 54 = 126 \\).  \n\nAdding the downloads from all three months:  \n\\( 60 + 180 + 126 = 366 \\).  \n\n\\boxed{366}"
+    },
+    {
+      "idx": 11,
+      "gold": "694",
+      "pred": "694",
+      "correct": true,
+      "tokens": 685,
+      "tail": ": \\(2 \\text{ dozen} \\times \\$80/\\text{dozen} = 2 \\times 80 = \\$160\\)\n- **Mini Cheesecakes**: \\(6 \\text{ dozen} \\times \\$55/\\text{dozen} = 6 \\times 55 = \\$330\\)\n\nAdding these amounts together:\n\\[\n\\$204 + \\$160 + \\$330 = \\$694\n\\]\n\n\\boxed{694}"
+    },
+    {
+      "idx": 12,
+      "gold": "13",
+      "pred": "13",
+      "correct": true,
+      "tokens": 4096,
+      "tail": "r 12 years, he has recovered the initial cost. So, he starts earning money in the 12th year. But in reality, he's breaking even, not making a profit. So, maybe the answer is 13.\n\nBut the problem says \"starts earning money\". If earning money"
+    },
+    {
+      "idx": 13,
+      "gold": "18",
+      "pred": "18",
+      "correct": true,
+      "tokens": 4096,
+      "tail": "ot 18? Let me check: \"She sold a third of her vacuum cleaners at the green house, 2 more to the red house, and half of what was left at the orange house.\" So if she started with 18, then at the green house she sold 6, then red house sold 2,"
+    },
+    {
+      "idx": 14,
+      "gold": "60",
+      "pred": "60",
+      "correct": true,
+      "tokens": 814,
+      "tail": " \\times 16 = 4 \\text{ students}\\).\n\n4. **Hip-hop dance**:  \n   Remaining students after contemporary and jazz:  \n   \\(20 - 4 - 4 = 12 \\text{ students}\\).\n\n5. **Percentage of hip-hop**:  \n   \\(\\frac{12}{20} \\times 100 = 60\\%\\).\n\n\\boxed{60\\%}"
+    },
+    {
+      "idx": 15,
+      "gold": "125",
+      "pred": "125",
+      "correct": true,
+      "tokens": 4096,
+      "tail": "lem might be ambiguous: \"profit\" might be the difference between the final value and the purchase price. But then the answer is $125. But wait, the problem might be ambiguous: \"profit\" might be the difference between the final value and the"
+    },
+    {
+      "idx": 16,
+      "gold": "230",
+      "pred": "230",
+      "correct": true,
+      "tokens": 4096,
+      "tail": "tance covered by each train in the two days?\" But then the answer is simply: \"Each train traveled 80 miles westward and then 150 miles northward, so the total distance is 80 + 150 = 230 miles.\" But wait, the problem might be interpreted as:"
+    },
+    {
+      "idx": 17,
+      "gold": "57500",
+      "pred": "57500",
+      "correct": true,
+      "tokens": 797,
+      "tail": "35 hours/week = $700/week  \n\n2. **Coaching Earnings**:  \n   $30/hour × 15 hours/week = $450/week  \n\n3. **Total Weekly Earnings**:  \n   $700 + $450 = $1,150/week  \n\n4. **Annual Salary**:  \n   $1,150/week × 50 weeks = $57,500  \n\n\\boxed{57500}"
+    },
+    {
+      "idx": 18,
+      "gold": "7",
+      "pred": "7",
+      "correct": true,
+      "tokens": 434,
+      "tail": "the answer should be 7 dozens.</think>Claire eats 3 eggs each day. Over 4 weeks (28 days), she consumes \\(3 \\text{ eggs/day} \\times 28 \\text{ days} = 84 \\text{ eggs}\\). To convert this to dozens, divide by 12: \\(84 \\div 12 = 7\\).\n\n\\boxed{7}"
+    },
+    {
+      "idx": 19,
+      "gold": "6",
+      "pred": "6",
+      "correct": true,
+      "tokens": 857,
+      "tail": " and the remaining time is \\( 3 - 2 = 1 \\text{ hour} \\). \n\nTo find the required speed for the remaining distance: \n\\[\n\\text{Speed} = \\frac{\\text{Distance}}{\\text{Time}} = \\frac{6 \\text{ miles}}{1 \\text{ hour}} = 6 \\text{ mph}.\n\\]\n\n\\boxed{6}"
+    },
+    {
+      "idx": 20,
+      "gold": "15",
+      "pred": "3",
+      "correct": false,
+      "tokens": 4096,
+      "tail": "rtion is water. But the problem says \"spill one liter of the orange drink\" but it doesn't say \"spill one liter of water\". But the orange drink is not all water. But the problem likely means that the spilled portion is water because it's the"
+    },
+    {
+      "idx": 21,
+      "gold": "14",
+      "pred": "2",
+      "correct": false,
+      "tokens": 4096,
+      "tail": "e son was born when Raymond was 23. But then the question \"how many years ago was Raymond's son born?\" is the difference between Raymond's current age and the age at which he had his son. But that difference is 25 - 23 = 2. But wait, check:"
+    },
+    {
+      "idx": 22,
+      "gold": "7",
+      "pred": "7",
+      "correct": true,
+      "tokens": 815,
+      "tail": ". **Next 2 customers**: \\(2 \\text{ customers} \\times 2 \\text{ DVDs each} = 4 \\text{ DVDs}\\)\n3. **Last 3 customers**: \\(3 \\text{ customers} \\times 0 \\text{ DVDs each} = 0 \\text{ DVDs}\\)\n\nAdding these together:  \n\\(3 + 4 + 0 = 7\\).\n\n\\boxed{7}"
+    },
+    {
+      "idx": 23,
+      "gold": "8",
+      "pred": "8",
+      "correct": true,
+      "tokens": 449,
+      "tail": "le burns for 4 hours (from 1:00 PM to 5:00 PM). Since it melts 2 centimeters per hour, the total shortening is calculated by multiplying the rate by the time:  \n\\(2 \\, \\text{cm/hour} \\times 4 \\, \\text{hours} = 8 \\, \\text{cm}\\).  \n\n\\boxed{8}"
+    },
+    {
+      "idx": 24,
+      "gold": "26",
+      "pred": "26.00",
+      "correct": true,
+      "tokens": 706,
+      "tail": "ce} = \\frac{\\$19.50}{0.75} = \\$26.00\n\\]\n\n**Verification:**  \n25% of \\$26.00 is \\(0.25 \\times 26 = \\$6.50\\). Subtracting this discount from the original price gives \\(26.00 - 6.50 = 19.50\\), which matches the amount Kyle paid.\n\n\\boxed{26.00}"
+    },
+    {
+      "idx": 25,
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "tokens": 589,
+      "tail": "total paid:  \n$50 (total) - $33 (chicken, milk, apples) = $17 (remaining for pizza).  \n\nEach pizza box costs $8.50. Dividing the remaining amount by the cost per pizza box:  \n$17 ÷ $8.50 = 2.  \n\nThus, Marie ordered \\boxed{2} boxes of pizza."
+    },
+    {
+      "idx": 26,
+      "gold": "243",
+      "pred": "243",
+      "correct": true,
+      "tokens": 572,
+      "tail": "gory:\n\n- **Shorts**: \\(3 \\times 16.50 = 49.50\\) dollars  \n- **Pants**: \\(3 \\times 22.50 = 67.50\\) dollars  \n- **Shoes**: \\(3 \\times 42 = 126.00\\) dollars  \n\nAdding these amounts together:  \n\\(49.50 + 67.50 + 126.00 = 243.00\\)  \n\n\\boxed{243}"
+    },
+    {
+      "idx": 27,
+      "gold": "16",
+      "pred": "16",
+      "correct": true,
+      "tokens": 576,
+      "tail": " serving of ice cream per day. Over 60 days, she eats \\(60 \\text{ servings}\\). Each carton contains 15 servings, so the number of cartons needed is \\(60 \\div 15 = 4\\). At \\$4.00 per carton, the total cost is \\(4 \\times 4 = 16\\).\n\n\\boxed{16}"
+    },
+    {
+      "idx": 28,
+      "gold": "25",
+      "pred": "25",
+      "correct": true,
+      "tokens": 786,
+      "tail": "xt{ miles} = 45 \\text{ miles} \\).\n\n2. Subtract the distance to the first stop from this value:  \n   \\( 45 \\text{ miles} - 20 \\text{ miles} = 25 \\text{ miles} \\).\n\nThus, Henry traveled \\(\\boxed{25}\\) miles between his first and second stops."
+    },
+    {
+      "idx": 29,
+      "gold": "104",
+      "pred": "104",
+      "correct": true,
+      "tokens": 494,
+      "tail": "the relationship between the two items.</think>The two pairs of high heels cost $33 and $66. Adding these together:  \n$33 + $66 = $99.  \n\nSince the boots cost $5 more than the heels:  \n$99 + $5 = $104.  \n\nThe boots cost \\boxed{104} dollars."
+    },
+    {
+      "idx": 30,
+      "gold": "109",
+      "pred": "109",
+      "correct": true,
+      "tokens": 671,
+      "tail": "62\n\\]\nCombining like terms, we get:\n\\[\n18x = 162\n\\]\nSolving for \\(x\\):\n\\[\nx = \\frac{162}{18} = 9\n\\]\n\nAllen's current age is \\(11x = 11 \\times 9 = 99\\). Therefore, Allen's age 10 years from now will be:\n\\[\n99 + 10 = 109\n\\]\n\n\\[\n\\boxed{109}\n\\]"
+    },
+    {
+      "idx": 31,
+      "gold": "80",
+      "pred": "80",
+      "correct": true,
+      "tokens": 4096,
+      "tail": "ans, but the average guess. So answer is 80.\n\nI'll produce final answer: \\boxed{80}. But wait, the answer is 80. But wait, the answer is not necessarily the actual number of jelly beans, but the average guess. So answer is 80.\n\nI'll produce"
+    },
+    {
+      "idx": 32,
+      "gold": "35",
+      "pred": "35",
+      "correct": true,
+      "tokens": 431,
+      "tail": "I think that's all. The answer should be 35 hours per week.</think>John spends 0.5 hours per day per dog. For 10 dogs, this is \\(10 \\times 0.5 = 5\\) hours daily. Over a week (7 days), the total time is \\(5 \\times 7 = 35\\) hours.\n\n\\boxed{35}"
+    },
+    {
+      "idx": 33,
+      "gold": "70",
+      "pred": "70",
+      "correct": true,
+      "tokens": 685,
+      "tail": "al number of coins is given by:\n\n\\[\nS + (S + 30) = 110\n\\]\n\nSimplifying the equation:\n\n\\[\n2S + 30 = 110\n\\]\n\nSubtract 30 from both sides:\n\n\\[\n2S = 80\n\\]\n\nDivide by 2:\n\n\\[\nS = 40\n\\]\n\nThe number of gold coins is:\n\n\\[\n40 + 30 = 70\n\\]\n\n\\boxed{70}"
+    },
+    {
+      "idx": 34,
+      "gold": "23",
+      "pred": "23",
+      "correct": true,
+      "tokens": 600,
+      "tail": " answer should be 23.</think>Raymond has 40 jewels. Half of Raymond's jewels is \\( \\frac{40}{2} = 20 \\). Aaron has 5 more than this amount, so \\( 20 + 5 = 25 \\). Siobhan has 2 fewer jewels than Aaron, which is \\( 25 - 2 = 23 \\).\n\n\\boxed{23}"
+    },
+    {
+      "idx": 35,
+      "gold": "9",
+      "pred": "9",
+      "correct": true,
+      "tokens": 1117,
+      "tail": "\n25\\% \\text{ of } 4 = 0.25 \\times 4 = 1\n\\]\nAdding this to the original 4 points:\n\\[\n4 + 1 = 5\n\\]\n\nThus, Mike scores 5 points in the second 20 minutes. The total points scored in 40 minutes is:\n\\[\n4 + 5 = 9\n\\]\n\nThe final answer is \\boxed{9}."
+    },
+    {
+      "idx": 36,
+      "gold": "75",
+      "pred": "75",
+      "correct": true,
+      "tokens": 372,
+      "tail": " 2 yogurts daily for 30 days, totaling \\(2 \\times 30 = 60\\) yogurts. The sale offers 4 yogurts for $5.00, so the number of sets needed is \\(60 \\div 4 = 15\\). Each set costs $5.00, so the total cost is \\(15 \\times 5 = 75\\).\n\n\\[\n\\boxed{75}\n\\]"
+    },
+    {
+      "idx": 37,
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "tokens": 2711,
+      "tail": "15x = 160 + 5\\). Solving for \\(x\\) gives \\(x = \\frac{165}{15} = 11\\). Therefore, John sold 11 lego sets, leaving him with \\(13 - 11 = 2\\) lego sets. \n\nDespite the inconsistency in the problem's numbers, the intended answer is \\(\\boxed{2}\\)."
+    },
+    {
+      "idx": 38,
+      "gold": "10",
+      "pred": "10",
+      "correct": true,
+      "tokens": 1487,
+      "tail": " 3S \\)\n- **Each of the other two days distance**: \\( 1.5S \\)\n\nTotal distance equation:\n\\[\n3S + 2 \\times 1.5S = 60\n\\]\nSimplify:\n\\[\n3S + 3S = 60 \\implies 6S = 60 \\implies S = 10\n\\]\n\nThus, John's running speed is \\(\\boxed{10}\\) miles per hour."
+    },
+    {
+      "idx": 39,
+      "gold": "18",
+      "pred": "4",
+      "correct": false,
+      "tokens": 4096,
+      "tail": "irds of the time walking, and the rest of the time skipping?\" But then the time spent skipping would be 6 - (2+? Let's recalc: one-third of 6 hours is 2 hours running, two-thirds of 6 hours is 4 hours walking, and then the remaining time is"
+    },
+    {
+      "idx": 40,
+      "gold": "8",
+      "pred": "8",
+      "correct": true,
+      "tokens": 2609,
+      "tail": "hone is 1 year old. Ben's iPhone is two times older than Suzy's, which means Ben's iPhone is \\(2 \\times 1 = 2\\) years old. Brandon's iPhone is four times as old as Ben's, so Brandon's iPhone is \\(4 \\times 2 = 8\\) years old.\n\n\\[\n\\boxed{8}\n\\]"
+    },
+    {
+      "idx": 41,
+      "gold": "200",
+      "pred": "200",
+      "correct": true,
+      "tokens": 4096,
+      "tail": "outside the dragon's flames. So answer: \\boxed{200}.\n\nI want to check if any alternative interpretation: \"How far outside of the reach of the dragon's flames\" might be interpreted as \"how far from the dragon's flames can she stand and still"
+    },
+    {
+      "idx": 42,
+      "gold": "26",
+      "pred": "26",
+      "correct": true,
+      "tokens": 572,
+      "tail": "ieces}\n\\]\n\nAfter the guests ate, 14 pieces remained. The number of pieces taken by the guests is the total pieces minus the remaining pieces:\n\n\\[\n40 \\text{ total pieces} - 14 \\text{ remaining pieces} = 26 \\text{ pieces taken}\n\\]\n\n\\boxed{26}"
+    },
+    {
+      "idx": 43,
+      "gold": "48",
+      "pred": "48",
+      "correct": true,
+      "tokens": 4096,
+      "tail": "\nI'll produce answer: \"Step 1: ...\" etc.\n\nI'll produce answer: \"Step 1: ...\" etc.\n\nI'll produce answer: \"Step 1: ...\" etc.\n\nI'll produce answer: \"Step 1: ...\" etc.\n\nI'll produce answer: \"Step 1: ...\" etc.\n\nI'll produce answer: \"Step 1: ...\""
+    },
+    {
+      "idx": 44,
+      "gold": "20",
+      "pred": "20",
+      "correct": true,
+      "tokens": 1177,
+      "tail": "  \\]\n   - Total cost for 2 pounds of beeswax and wicks:\n   \\[\n   2 \\text{ pounds} \\times \\$10.00/\\text{pound} = \\$20.00\n   \\]\n\n3. **Net Profit**:\n   \\[\n   \\$40.00 \\text{ (revenue)} - \\$20.00 \\text{ (costs)} = \\$20.00\n   \\]\n\n\\[\n\\boxed{20}\n\\]"
+    },
+    {
+      "idx": 45,
+      "gold": "104",
+      "pred": "5",
+      "correct": false,
+      "tokens": 4096,
+      "tail": "es the original count\" added to the original count. So yes, Tuesday's count = 5 + (2/5)*5 = 5 + 2 = 7. But wait, check: \"2/5 times more\" means \"2/5 times the original count\" added to the original count. So yes, Tuesday's count = 5 + (2/5)*5"
+    },
+    {
+      "idx": 46,
+      "gold": "163",
+      "pred": "163",
+      "correct": true,
+      "tokens": 484,
+      "tail": "ng a package (denoted as \\( x \\)), she had \\( 80 + x \\) total. She used 220 Post-it notes, leaving her with 23. The equation is:\n\n\\[\n80 + x - 220 = 23\n\\]\n\nSolving for \\( x \\):\n\n\\[\nx = 23 + 220 - 80 \\\\\nx = 243 - 80 \\\\\nx = 163\n\\]\n\n\\boxed{163}"
+    },
+    {
+      "idx": 47,
+      "gold": "800",
+      "pred": "800",
+      "correct": true,
+      "tokens": 762,
+      "tail": ". The number of red ties is \\( 2 \\times 5 = 10 \\). Each red tie costs 50% more than a blue tie: \\( 40 + 0.5 \\times 40 = 60 \\). The total cost for red ties is \\( 10 \\times 60 = 600 \\). Adding both amounts: \\( 200 + 600 = 800 \\).\n\n\\boxed{800}"
+    },
+    {
+      "idx": 48,
+      "gold": "8",
+      "pred": "8",
+      "correct": true,
+      "tokens": 617,
+      "tail": "all methods lead to 8 pieces. I think that's the correct answer.</think>Tracy's wire is 4 feet long, which converts to \\(4 \\times 12 = 48\\) inches. Dividing the total length by the size of each piece gives \\(48 \\div 6 = 8\\). \n\n\\(\\boxed{8}\\)"
+    },
+    {
+      "idx": 49,
+      "gold": "30",
+      "pred": "30",
+      "correct": true,
+      "tokens": 757,
+      "tail": "loors with 8 units each, totaling \\(15 \\times 8 = 120\\) units. Since \\( \\frac{3}{4} \\) of the building is occupied, the remaining \\( \\frac{1}{4} \\) is unoccupied. Calculating \\( \\frac{1}{4} \\) of 120 gives \\( 120 \\div 4 = 30 \\).\n\n\\boxed{30}"
+    },
+    {
+      "idx": 50,
+      "gold": "294",
+      "pred": "294",
+      "correct": true,
+      "tokens": 1134,
+      "tail": "n/day} \\).\n\n2. **Calculate daily earnings**:  \n   \\( 21 \\text{ dozen/day} \\times \\$2/\\text{dozen} = \\$42/\\text{day} \\).\n\n3. **Compute weekly earnings**:  \n   \\( \\$42/\\text{day} \\times 7 \\text{ days/week} = \\$294/\\text{week} \\).\n\n\\boxed{294}"
+    },
+    {
+      "idx": 51,
+      "gold": "5",
+      "pred": "4",
+      "correct": false,
+      "tokens": 4096,
+      "tail": "en travels back at a rate of 6 mph\" means he is traveling back at 6 mph. But then \"How long does it take him to get back?\" means we need to compute the time it takes to travel back. But wait, the problem statement \"He is sailing from 1 to 4"
+    },
+    {
+      "idx": 52,
+      "gold": "15",
+      "pred": "15",
+      "correct": true,
+      "tokens": 659,
+      "tail": "ntribute \\(30 \\times \\frac{1}{4} = 7.5\\) pounds. The remaining weight to remove is \\(15 - 7.5 = 7.5\\) pounds. Each toy weighs \\(\\frac{1}{2}\\) pound, so the number of toys required is \\(7.5 \\div \\frac{1}{2} = 7.5 \\times 2 = 15\\).\n\n\\boxed{15}"
+    },
+    {
+      "idx": 53,
+      "gold": "40",
+      "pred": "40",
+      "correct": true,
+      "tokens": 614,
+      "tail": "ay, the mechanic repaired 12 car tires at $40 each:  \n\\(12 \\times 40 = 480\\) dollars.  \n\nThe difference in revenue between Thursday and Friday is:  \n\\(520 - 480 = 40\\) dollars.  \n\nThe mechanic earned \\(\\boxed{40}\\) dollars more on Thursday."
+    },
+    {
+      "idx": 54,
+      "gold": "40",
+      "pred": "7",
+      "correct": false,
+      "tokens": 4096,
+      "tail": " that the correct interpretation? Let's check: \"The Doubtfire sisters are driving home with 7 kittens adopted from the local animal shelter\" means that the sisters have 7 kittens that were adopted from the local animal shelter. Then, \"their"
+    },
+    {
+      "idx": 55,
+      "gold": "14",
+      "pred": "14",
+      "correct": true,
+      "tokens": 645,
+      "tail": " with 30 lollipops and eats 2, leaving her with \\(30 - 2 = 28\\) lollipops. To determine how many bags she can fill with 2 lollipops each, divide the remaining lollipops by 2:  \n\\[\n28 \\div 2 = 14\n\\]  \nThus, Jean can fill \\(\\boxed{14}\\) bags."
+    },
+    {
+      "idx": 56,
+      "gold": "3",
+      "pred": "3",
+      "correct": true,
+      "tokens": 629,
+      "tail": "es to the movies, totaling $14 per outing. With $42 available, the number of outings he can afford is calculated by dividing the total money by the cost per outing:\n\n\\[\n\\frac{42}{14} = 3\n\\]\n\nThus, Peter can go to the movies \\boxed{3} times."
+    },
+    {
+      "idx": 57,
+      "gold": "83",
+      "pred": "83",
+      "correct": true,
+      "tokens": 696,
+      "tail": "0 - 3755 = 1245\n\nSo,\n\n  15x ≤ 1245\n\nDivide both sides by 15:\n\n  x ≤ 1245 / 15\n\nCalculate 1245 ÷ 15:\n\n  1245 ÷ 15 = 83\n\nSince x must be an integer, the maximum number of boxes that can be loaded is 83.\n\nThus, the final answer is:  \\boxed{83}"
+    },
+    {
+      "idx": 58,
+      "gold": "57",
+      "pred": "57.00",
+      "correct": true,
+      "tokens": 1740,
+      "tail": "</think>The original bill was $40.00. A 25% fee on the original total is calculated as \\(0.25 \\times 40 = 10.00\\). Adding the $3.00 delivery fee and the $4.00 tip, the total becomes:\n\n\\[\n40.00 + 10.00 + 3.00 + 4.00 = 57.00\n\\]\n\n\\boxed{57.00}"
+    },
+    {
+      "idx": 59,
+      "gold": "187",
+      "pred": "187",
+      "correct": true,
+      "tokens": 441,
+      "tail": " the number in the clusters and then adding the individual fruits. \n\nClusters: \\(6 \\text{ clusters} \\times 20 \\text{ fruits/cluster} = 120 \\text{ fruits}\\).\n\nIndividual fruits: \\(67 \\text{ fruits}\\).\n\nTotal: \\(120 + 67 = 187\\).\n\n\\boxed{187}"
+    },
+    {
+      "idx": 60,
+      "gold": "17",
+      "pred": "20",
+      "correct": false,
+      "tokens": 4096,
+      "tail": " But wait, check: \"20% are unripe\" might be interpreted as \"20% of the oranges are unripe\". But then the rest are good. So answer is 17. But wait, check: \"20% are unripe\" might be interpreted as \"20% of the oranges are unripe\". But then the"
+    },
+    {
+      "idx": 61,
+      "gold": "1430",
+      "pred": "1430",
+      "correct": true,
+      "tokens": 490,
+      "tail": " materials, construction, and insurance. \n\n1. **Material cost**: $500  \n2. **Construction cost**: $800  \n3. **Insurance cost**: 10% of ($500 + $800) = 0.10 × $1300 = $130  \n\nAdding these amounts:  \n$500 + $800 + $130 = $1430  \n\n\\boxed{1430}"
+    },
+    {
+      "idx": 62,
+      "gold": "25000",
+      "pred": "20",
+      "correct": false,
+      "tokens": 4096,
+      "tail": ". Let's re-read the problem: \"If Marcy works for the same company for 40 years, she gets an annual pension of $50,000/year.\" That means that if she works 40 years, she gets $50,000 per year. \"Starting after 20 years, she becomes entitled to"
+    },
+    {
+      "idx": 63,
+      "gold": "1596",
+      "pred": "1596",
+      "correct": true,
+      "tokens": 653,
+      "tail": "hs:  \n6 months × $140 = $840.  \n\nFor the next 6 months, she paid 10% less:  \n10% of $140 = $14, so the discounted rate is $140 - $14 = $126 per month.  \n6 months × $126 = $756.  \n\nTotal annual payment:  \n$840 + $756 = $1596.  \n\n\\boxed{1596}"
+    },
+    {
+      "idx": 64,
+      "gold": "300",
+      "pred": "150",
+      "correct": false,
+      "tokens": 4096,
+      "tail": "ck: 12.5 * 12 = 150. But wait, check: 12.5 * 12 = 150. But wait, check: 12.5 * 12 = 150. But wait, check: 12.5 * 12 = 150. But wait, check: 12.5 * 12 = 150. But wait, check: 12.5 * 12 = 150. But wait, check: 12.5 * 12 = 150. But wait, check"
+    },
+    {
+      "idx": 65,
+      "gold": "36",
+      "pred": "36",
+      "correct": true,
+      "tokens": 1379,
+      "tail": " 3 = 6\\) hours\n- Reading time: \\(1 \\times 3 = 3\\) hours\n- Total per week: \\(6 + 3 = 9\\) hours\n\nOver 4 weeks:\n- Total time: \\(9 \\times 4 = 36\\) hours\n\nThus, the total number of hours Jim spends on TV and reading in 4 weeks is \\(\\boxed{36}\\)."
+    },
+    {
+      "idx": 66,
+      "gold": "48",
+      "pred": "48",
+      "correct": true,
+      "tokens": 4096,
+      "tail": "ol. And \"each school has also sent a coach for each team\" means 2 coaches per school. So total per school = 10 + 2 = 12. And then total across 4 schools = 4 * 12 = 48. But wait, check: \"In total, how many people have all of the schools sent"
+    },
+    {
+      "idx": 67,
+      "gold": "595",
+      "pred": "595",
+      "correct": true,
+      "tokens": 678,
+      "tail": "iamonds:  \n175 (diamonds) - 35 = 140 rubies.  \n\nThe number of emeralds is twice the number of rubies:  \n2 × 140 (rubies) = 280 emeralds.  \n\nAdding all the gems together:  \n175 (diamonds) + 140 (rubies) + 280 (emeralds) = 595.  \n\n\\boxed{595}"
+    },
+    {
+      "idx": 68,
+      "gold": "36",
+      "pred": "36",
+      "correct": true,
+      "tokens": 476,
+      "tail": "rs: 180/5=36. Yep, that all checks out. I think that's correct.</think>The number of boys is twice the number of girls: \\(2 \\times 60 = 120\\).  \nTotal students: \\(120 + 60 = 180\\).  \nNumber of teachers: \\(\\frac{180}{5} = 36\\).  \n\n\\boxed{36}"
+    },
+    {
+      "idx": 69,
+      "gold": "60",
+      "pred": "60",
+      "correct": true,
+      "tokens": 725,
+      "tail": " Over 8 weeks, she receives a weekly allowance of \\$5, totaling \\( 5 \\times 8 = 40 \\) dollars. After 8 weeks, her total amount is \\$100. This gives the equation:\n\n\\[\nx + 40 = 100\n\\]\n\nSolving for \\( x \\):\n\n\\[\nx = 100 - 40 = 60\n\\]\n\n\\boxed{60}"
+    },
+    {
+      "idx": 70,
+      "gold": "7425",
+      "pred": "7425",
+      "correct": true,
+      "tokens": 626,
+      "tail": " class has 15 students, resulting in \\(33 \\text{ classes} \\times 15 \\text{ students/class} = 495 \\text{ students}\\). At $15.00 per student, her weekly earnings are \\(495 \\text{ students} \\times \\$15/\\text{student} = \\$7,425\\).\n\n\\boxed{7425}"
+    },
+    {
+      "idx": 71,
+      "gold": "60",
+      "pred": "60",
+      "correct": true,
+      "tokens": 542,
+      "tail": "ink>Kelian's first recipe has 20 instructions. The second recipe has twice as many instructions as the first, which is \\(2 \\times 20 = 40\\) instructions. Adding the instructions from both recipes together gives \\(20 + 40 = 60\\).\n\n\\boxed{60}"
+    },
+    {
+      "idx": 72,
+      "gold": "221",
+      "pred": "221",
+      "correct": true,
+      "tokens": 738,
+      "tail": "om cheesecakes:\n   \\[\n   23 \\text{ slices} \\times \\$4/\\text{slice} = \\$92\n   \\]\n\n3. Add the two amounts together to find the total money raised:\n   \\[\n   \\$129 + \\$92 = \\$221\n   \\]\n\nThe total amount of money Tommy raises is \\(\\boxed{221}\\)."
+    },
+    {
+      "idx": 73,
+      "gold": "255",
+      "pred": "255",
+      "correct": true,
+      "tokens": 920,
+      "tail": " \\(5 \\times 3 = 15\\) dollars. Adding the interest to the total cost gives \\(750 + 15 = 765\\) dollars. \n\nDividing this total amount by the 3-month installment period, the monthly payment is \\(\\frac{765}{3} = 255\\) dollars.\n\n\\[\n\\boxed{255}\n\\]"
+    },
+    {
+      "idx": 74,
+      "gold": "88",
+      "pred": "88",
+      "correct": true,
+      "tokens": 4096,
+      "tail": " check: \"no change\" means he doesn't have coins for cents. So he must round to nearest dollar. So answer: \\boxed{88}. But wait, check: \"no change\" means he doesn't have coins for cents. So he must round to nearest dollar. So answer: \\boxed{"
+    },
+    {
+      "idx": 75,
+      "gold": "60",
+      "pred": "7.5",
+      "correct": false,
+      "tokens": 756,
+      "tail": "4**: \\( \\frac{4}{2} = 2 \\) square feet\n\nThe total square footage of all levels is:\n\\[\n16 + 8 + 4 + 2 = 30\n\\]\n\nThe average square footage per level is:\n\\[\n\\frac{30}{4} = 7.5\n\\]\n\nThus, the average square footage of a level is \\(\\boxed{7.5}\\)."
+    },
+    {
+      "idx": 76,
+      "gold": "5",
+      "pred": "2",
+      "correct": false,
+      "tokens": 4096,
+      "tail": "s \"rest of its life\" but then \"first year\" is the context. But the puppy's first year is 365 days. But the schedule is: first 180 days, 1 cup per day, then the rest of the year (365 - 180 = 185 days) at 2 cups per day. But wait, the problem"
+    },
+    {
+      "idx": 77,
+      "gold": "100",
+      "pred": "100",
+      "correct": true,
+      "tokens": 448,
+      "tail": "s 4 times as much as David, David does \\( \\frac{400}{4} = 100 \\) pounds. Raymond does half as much as Sarah, so he does \\( \\frac{400}{2} = 200 \\) pounds. The difference between Raymond and David is \\( 200 - 100 = 100 \\) pounds.\n\n\\boxed{100}"
+    },
+    {
+      "idx": 78,
+      "gold": "6",
+      "pred": "9",
+      "correct": false,
+      "tokens": 4096,
+      "tail": "than $9. So the best is 9 packages of 2, cost = $9.\n\nWait, check: 18 is divisible by 2 exactly 9 packages. But wait, check: 18 is divisible by 3 exactly 6 packages. But the cost for 6 packages of 3 is $15, which is more than $9. So the best"
+    },
+    {
+      "idx": 79,
+      "gold": "70",
+      "pred": "70",
+      "correct": true,
+      "tokens": 391,
+      "tail": "k here. The answer should be $70.</think>The original cost of grooming is $100. A 30% discount is calculated as \\(0.30 \\times 100 = 30\\) dollars. Subtracting the discount from the original price gives \\(100 - 30 = 70\\) dollars. \n\n\\boxed{70}"
+    },
+    {
+      "idx": 80,
+      "gold": "10",
+      "pred": "10",
+      "correct": true,
+      "tokens": 847,
+      "tail": "e are two girls, they take \\( 4 \\times 2 = 8 \\) liters. A boy then takes 6 liters. The total amount of water taken is \\( 8 + 6 = 14 \\) liters. Subtracting this from the original amount gives \\( 24 - 14 = 10 \\) liters left.\n\n\\[\n\\boxed{10}\n\\]"
+    },
+    {
+      "idx": 81,
+      "gold": "17",
+      "pred": "17",
+      "correct": true,
+      "tokens": 528,
+      "tail": "+ 21 = 31\\) stickers. Receiving 23 for his birthday increased the total to \\(31 + 23 = 54\\). Giving 9 to his sister left him with \\(54 - 9 = 45\\). Using 28 for a greeting card resulted in \\(45 - 28 = 17\\) stickers remaining.\n\n\\(\\boxed{17}\\)"
+    },
+    {
+      "idx": 82,
+      "gold": "623",
+      "pred": "623",
+      "correct": true,
+      "tokens": 682,
+      "tail": "nk>Grace weighs 125 pounds. Alex's weight is calculated as follows:  \n4 times Grace's weight = \\(4 \\times 125 = 500\\) pounds.  \nSubtracting 2 pounds: \\(500 - 2 = 498\\) pounds.  \n\nCombined weight:  \n\\(125 + 498 = 623\\) pounds.  \n\n\\boxed{623}"
+    },
+    {
+      "idx": 83,
+      "gold": "600",
+      "pred": "600",
+      "correct": true,
+      "tokens": 553,
+      "tail": " is calculated by multiplying the number of bushes by the number of roses per bush:  \n\\[\n3 \\times 25 = 75 \\text{ roses}.\n\\]  \nEach rose has 8 thorns, so the total number of thorns is:  \n\\[\n75 \\times 8 = 600 \\text{ thorns}.\n\\]  \n\n\\boxed{600}"
+    },
+    {
+      "idx": 84,
+      "gold": "15",
+      "pred": "15",
+      "correct": true,
+      "tokens": 775,
+      "tail": "8 more than they lost, the number of wins is \\( L + 8 \\). The total games equation is:\n\n\\[\n(L + 8) + L = 22\n\\]\n\nSimplifying:\n\n\\[\n2L + 8 = 22 \\implies 2L = 14 \\implies L = 7\n\\]\n\nThus, the number of wins is \\( 7 + 8 = 15 \\).\n\n\\[\n\\boxed{15}\n\\]"
+    },
+    {
+      "idx": 85,
+      "gold": "44",
+      "pred": "23",
+      "correct": false,
+      "tokens": 4096,
+      "tail": "cks from a different year. But then the total number of quilt blocks is 44. But wait, check: \"He is now 34.\" That means he is 34 years old. But then \"He has been vacationing since he was 23 years old.\" That means he has been vacationing for"
+    },
+    {
+      "idx": 86,
+      "gold": "22",
+      "pred": "22",
+      "correct": true,
+      "tokens": 4096,
+      "tail": " reminder.\" That is a contradiction. Let me re-read the problem: \"Greg has an alarm set to ring three times a day as a reminder.\" That means the alarm is set to ring three times. But then \"When the alarm goes off, it continues to ring until"
+    },
+    {
+      "idx": 87,
+      "gold": "9360",
+      "pred": "10",
+      "correct": false,
+      "tokens": 4096,
+      "tail": "rs of service?\" That means that we need to compute her salary after 3 years of service beyond the 5-year mark. But wait, the policy says \"increasing the salaries of each of its employees by 10% of the initial salary every year for those who"
+    },
+    {
+      "idx": 88,
+      "gold": "8000",
+      "pred": "8000",
+      "correct": true,
+      "tokens": 577,
+      "tail": " Harald, she sold \\( 10H \\) copies. Together, they sold 88,000 copies:\n\n\\[\nH + 10H = 88,000\n\\]\n\nCombining like terms:\n\n\\[\n11H = 88,000\n\\]\n\nSolving for \\( H \\):\n\n\\[\nH = \\frac{88,000}{11} = 8,000\n\\]\n\nThus, Harald sold \\(\\boxed{8000}\\) copies."
+    },
+    {
+      "idx": 89,
+      "gold": "24",
+      "pred": "24",
+      "correct": true,
+      "tokens": 950,
+      "tail": "t{ attendees}.\n\\]  \nShe needs 0.75 gift bags per invited guest (to account for the 1/4 who don't attend):  \n\\[\n16 \\times 0.75 = 12 \\text{ gift bags}.\n\\]  \nEach gift bag costs $2, so the total cost is:  \n\\[\n12 \\times 2 = 24.\n\\]  \n\n\\boxed{24}"
+    },
+    {
+      "idx": 90,
+      "gold": "225",
+      "pred": "225",
+      "correct": true,
+      "tokens": 638,
+      "tail": " 20 adults eat \\(20 \\times 10 = 200\\) lbs. Each child eats half of an adult's portion, which is \\(10 \\div 2 = 5\\) lbs. For 5 children, this amounts to \\(5 \\times 5 = 25\\) lbs. Adding these together gives \\(200 + 25 = 225\\) lbs.\n\n\\boxed{225}"
+    },
+    {
+      "idx": 91,
+      "gold": "28",
+      "pred": "28",
+      "correct": true,
+      "tokens": 644,
+      "tail": "e correct answer.</think>Cindy has 4 pets. Marcia has 2 more than Cindy, so Marcia has \\(4 + 2 = 6\\) pets. Jan has three times as many pets as Marcia, which is \\(3 \\times 6 = 18\\) pets. Adding them together: \\(4 + 6 + 18 = 28\\).\n\n\\boxed{28}"
+    },
+    {
+      "idx": 92,
+      "gold": "4",
+      "pred": "4",
+      "correct": true,
+      "tokens": 911,
+      "tail": "ames is 10 and 1 year younger than Corey**:  \n   \\( \\text{Corey} = 10 + 1 = 11 \\).\n\nEquating the two expressions for Corey's age:  \n\\( J + 7 = 11 \\).  \n\nSolving for \\( J \\):  \n\\( J = 11 - 7 = 4 \\).\n\nThus, Jackson is \\(\\boxed{4}\\) years old."
+    },
+    {
+      "idx": 93,
+      "gold": "36",
+      "pred": "36.3636",
+      "correct": false,
+      "tokens": 4096,
+      "tail": "erald's new time is 40 / 1.1 = 36.3636... seconds. But then the answer is 36.3636... seconds. But wait, check: If Gerald's original time was 40 seconds, then his new time is 40 / 1.1 = 36.3636... seconds. But then the difference between Lee"
+    },
+    {
+      "idx": 94,
+      "gold": "348",
+      "pred": "348",
+      "correct": true,
+      "tokens": 4096,
+      "tail": "easoning.\n\nI'll produce answer with step-by-step reasoning.\n\nI'll produce answer with step-by-step reasoning.\n\nI'll produce answer with step-by-step reasoning.\n\nI'll produce answer with step-by-step reasoning.\n\nI'll produce answer with step"
+    },
+    {
+      "idx": 95,
+      "gold": "40",
+      "pred": "40",
+      "correct": true,
+      "tokens": 599,
+      "tail": " \n\nOf the girls, \\( \\frac{2}{3} \\) are in the Girl Scout:  \n- **Girls in Girl Scout**: \\( \\frac{2}{3} \\times 120 = 80 \\)  \n- **Girls not in Girl Scout**: \\( 120 - 80 = 40 \\)  \n\nAlternatively, \\( \\frac{1}{3} \\times 120 = 40 \\).  \n\n\\boxed{40}"
+    },
+    {
+      "idx": 96,
+      "gold": "3",
+      "pred": "3",
+      "correct": true,
+      "tokens": 668,
+      "tail": "arry slept 9 hours. James slept \\( \\frac{2}{3} \\) of Harry's sleep time, which is calculated as:\n\\[\n\\frac{2}{3} \\times 9 = 6 \\text{ hours}\n\\]\nThe difference between Harry's and James's sleep time is:\n\\[\n9 - 6 = 3 \\text{ hours}\n\\]\n\n\\boxed{3}"
+    },
+    {
+      "idx": 97,
+      "gold": "12",
+      "pred": "12",
+      "correct": true,
+      "tokens": 950,
+      "tail": "of the tomatoes was \\(32 \\times 2 = 64\\) ounces. Each 16 ounce can contains 3 tomatoes, so the number of cans used is \\(64 \\div 16 = 4\\) cans. Each can has 3 tomatoes, so the total number of tomatoes used is \\(4 \\times 3 = 12\\).\n\n\\boxed{12}"
+    },
+    {
+      "idx": 98,
+      "gold": "5",
+      "pred": "20",
+      "correct": false,
+      "tokens": 4096,
+      "tail": " - 5 = 25. But then the cars that drove through in the first 15 minutes and the ones that drove through in the second 15 minutes must sum to 25. But then the problem says \"Some of the cars drive through in the first 15 minutes, then 20 more"
+    },
+    {
+      "idx": 99,
+      "gold": "58",
+      "pred": "58",
+      "correct": true,
+      "tokens": 683,
+      "tail": "to \\(80 + 18 = 98\\) plants. After giving away 1 plant from each of the 40 ledges, she gives away \\(40 \\times 1 = 40\\) plants. Subtracting the given away plants from her total, she remains with \\(98 - 40 = 58\\) potted plants.\n\n\\(\\boxed{58}\\)"
+    }
+  ]
+}
