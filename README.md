@@ -3,6 +3,7 @@
 Unlocks **single-24GB GPU inference** (RTX 3090/4090, L4, A10G) at up to **65,536 context** for Soket AI's **26.3B / 3.6B-active RASLNet** hybrid model (`soketlabs/EKA-1`), keeping **100% of sensitive layers in lossless BF16/FP32** and unlocking **vLLM's fused Marlin W4A16 CUDA kernel** via lossless 128-aligned latent padding.
 
 * **Pre-quantized Hugging Face checkpoint (17.85 GB, turnkey vLLM patch bundled):** [`skhmn/EKA-1-W4A16-Marlin-24GB`](https://huggingface.co/skhmn/EKA-1-W4A16-Marlin-24GB)
+* **Upstream `vllm_patch` PR:** [`soketlabs/EKA-1#3`](https://huggingface.co/soketlabs/EKA-1/discussions/3)
 * **Base model:** [`soketlabs/EKA-1`](https://huggingface.co/soketlabs/EKA-1) (Apache-2.0, Soket AI Labs / IndiaAI Mission)
 
 ## Why This Works (Exact Parameter & Memory Audit)

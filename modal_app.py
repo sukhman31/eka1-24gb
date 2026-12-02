@@ -480,6 +480,108 @@ def upload_hf_marlin(
     print("Published:", url)
 
 
+PR_TITLE = (
+    "vllm_patch: unlock quantized FusedMoE (W4A16/FP8) + optional lossless 128-aligned Marlin padding"
+)
+
+PR_DESCRIPTION = """### Summary
+
+This minimal, backward-compatible patch to `vllm_patch/eka_v1.py` makes two surgical improvements that unlock **single-24GB GPU full-64K-context serving** for EKA-1 with zero impact on unquantized BF16 parity:
+
+1. **Unblock quantized `FusedMoE` kernels (`apply_router_weight_on_activation`):**
+   - `eka_v1.py` currently hardcodes `apply_router_weight_on_activation=True` to match Megatron's `weighted_swiglu`, while `vllm-v0.31.0-eka-kernels.patch` asserts `self.quant_dtype is None` inside `TritonExperts`. That prevents any quantized MoE backend (TritonWNA16, Marlin W4A16, FP8, AWQ, GPTQ) from loading.
+   - Because `down_proj` (`w2`) is linear with `bias=False`, `w2(p * act) == p * w2(act)` up to 1 BF16 rounding ULP.
+   - **Fix:** Default `apply_router_weight_on_activation` to `True` when `quant_config is None` and `False` when quantized (with an `EKA_ROUTER_WEIGHT_ON_ACT=0|1` env override). Unquantized BF16 stays **100% bit-exact** with Megatron and passes `test_hotpatch.py check`.
+
+2. **Optional lossless 128-aligned padding to unlock fused Marlin W4A16 (`3.20x` batch speedup):**
+   - EKA-1's native routed expert dims (`moe_latent_size=1344 = 21*64`, `moe_intermediate_size=1856 = 29*64`) are odd multiples of 64, failing vLLM Marlin's `min_thread_k=128` check on both `w13` and `w2` and forcing fallback to `TritonWNA16Experts`.
+   - **Fix:** If a quantized checkpoint's `config.json` sets optional `moe_marlin_pad_latent_size` (e.g. `1408`) and `moe_marlin_pad_intermediate_size` (e.g. `1920`), `_LatentProjThenNorm` zero-pads activations **after** `fc1_latent_norm` (preserving exact RMSNorm statistics) and `_LatentNormThenProj` slices back to `1344` **before** `fc2_latent_norm`. When these fields are absent (all standard checkpoints), behavior is a complete no-op.
+
+### Verified Benchmarks (vLLM 0.31.0, full `max_model_len=65536`)
+
+All 24 GB runs were benchmarked on a single **NVIDIA A10G (24 GB)** using a mixed-precision W4A16-MoE checkpoint where all 23 Mamba-2, 6 MLA, 23 shared experts, latent projections/norms, FP32 routers, and 256K `embed_tokens`/`lm_head` (`6.05 GB`, 12.82%) stay untouched BF16/FP32 and only the 23x128 routed experts (`87.18%`) are quantized (`group_size=64`, data-free MSE-clip):
+
+| Metric | Official BF16 (`A100-80GB`) | W4A16 Triton (`1x 24 GB A10G`) | **W4A16 Marlin (`1x 24 GB A10G`)** |
+| :--- | :---: | :---: | :---: |
+| **Loaded Weight VRAM** | `48.23 GiB` | `17.23 GiB` | **`18.27 GiB`** |
+| **MoE Kernel** | Unquantized Triton | `TritonWNA16Experts` | **`MarlinExperts` (Fused CUDA)** |
+| **Overall PPL (En/Hi/Hinglish/Code)** | `7.9426` | `8.0256` (`+1.04%`) | **`8.0855` (`+1.80%`)** |
+| **Hindi / Python PPL** | `4.8386` / `1.4936` | `4.8571` / `1.4816` | **`4.9120` / `1.4936` (`+0.0000`)** |
+| **GSM8K (100-q, `t=4096`, greedy)** | `82/100` (`75/75` fin) | `79/100` (`68/70` fin) | **`83/100` (`71/72 = 98.6%` fin)** |
+| **Indic Math (`hi/bn/ta/te/kn`)** | `5/5` | `5/5` | **`5/5`** |
+| **12-Prompt Batch Throughput** | `420.78 tok/s` | `69.82 tok/s` | **`223.64 tok/s` (`3.20x` vs Triton)** |
+| **Decode Speed (1K -> 61.4K)** | — | `51.65 -> 51.63 tok/s` | **`68.44 -> 67.84 tok/s` (`+32.5%`, flat 60K)** |
+| **Warm TTFT (4K / 16K / 61.4K)** | — | `167.6 / 155.5 / 359.8 ms` | **`98.6 / 100.1 / 289.5 ms`** |
+
+*(Side note for future EKA models: choosing 128-aligned `moe_latent_size` / `moe_intermediate_size` at training time unlocks Marlin W4A16 out of the box with zero padding!)*
+
+### Links & Reproducibility
+- Quantized Marlin 24 GB checkpoint: https://huggingface.co/skhmn/EKA-1-W4A16-Marlin-24GB
+- Quantizer, patch, and raw benchmark JSONs: https://github.com/sukhman31/eka1-24gb
+"""
+
+
+@app.function(
+    image=cpu_image,
+    cpu=2,
+    memory=4096,
+    timeout=600,
+)
+def _open_soket_pr(hf_token: str, target_repo: str = "soketlabs/EKA-1") -> str:
+    import difflib
+    import tempfile
+    from huggingface_hub import HfApi, hf_hub_download
+
+    api = HfApi(token=hf_token)
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_dir = pathlib.Path(tmp)
+        orig_path = pathlib.Path(
+            hf_hub_download(
+                repo_id=target_repo,
+                filename="vllm_patch/eka_v1.py",
+                local_dir=str(tmp_dir),
+                token=hf_token,
+            )
+        )
+        orig_text = orig_path.read_text(encoding="utf-8")
+        subprocess.check_call(
+            [sys.executable, "/app/scripts/patch_eka_vllm_quant.py", "--eka-v1-path", str(orig_path)]
+        )
+        patched_text = orig_path.read_text(encoding="utf-8")
+        diff = "".join(
+            difflib.unified_diff(
+                orig_text.splitlines(keepends=True),
+                patched_text.splitlines(keepends=True),
+                fromfile="a/vllm_patch/eka_v1.py",
+                tofile="b/vllm_patch/eka_v1.py",
+            )
+        )
+        print("=== PR DIFF ===\n" + diff, flush=True)
+        assert diff.strip(), "Empty diff — patch did not modify eka_v1.py"
+
+        commit_info = api.upload_file(
+            path_or_fileobj=str(orig_path),
+            path_in_repo="vllm_patch/eka_v1.py",
+            repo_id=target_repo,
+            repo_type="model",
+            commit_message=PR_TITLE,
+            commit_description=PR_DESCRIPTION,
+            create_pr=True,
+        )
+        pr_url = getattr(commit_info, "pr_url", None) or str(commit_info)
+        print("OPENED PR:", pr_url, flush=True)
+        return pr_url
+
+
+@app.local_entrypoint()
+def open_soket_pr(target_repo: str = "soketlabs/EKA-1") -> None:
+    token = _read_local_hf_token()
+    if not token:
+        raise SystemExit("HF_TOKEN missing in .env")
+    pr_url = _open_soket_pr.remote(token, target_repo)
+    print("PR URL:", pr_url)
+
+
 @app.local_entrypoint()
 def compare_results(
     ref_name: str = "bf16_exact_A100.json",
