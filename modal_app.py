@@ -68,6 +68,7 @@ gpu_image = (
         "python /app/upstream/vllm_patch/hotpatch_vllm.py --skip-install",
         "python /app/patch_eka_vllm_quant.py",
     )
+    .pip_install("pyarrow")
     .env({"HF_XET_HIGH_PERFORMANCE": "1", "EKA_PRINT_ARCH": "0"})
     .add_local_dir(ROOT / "scripts", remote_path="/app/scripts")
 )
@@ -280,25 +281,32 @@ def _probe_marlin() -> None:
 
 @app.function(
     image=gpu_image,
-    gpu=["A10G", "L4"],
+    gpu="A10G",
     volumes={VOL_PATH: vol},
     cpu=4,
     memory=32768,
-    timeout=3600,
+    timeout=14400,
+    retries=1,
 )
 def _eval_gsm8k_w4a16(
-    method: str = "mse-clip",
-    group_size: int = 64,
+    offset: int = 0,
     num_gsm8k: int = 100,
     max_tokens: int = 4096,
-    model_subdir: str | None = None,
-) -> None:
+    temperature: float = 0.7,
+    top_p: float = 1.0,
+    seed: int = 42,
+    reasoning_effort: str = "max",
+    max_model_len: int = 8192,
+    model_subdir: str = "eka1-w4a16-mse-clip-gs64-marlin128",
+) -> str:
     env = os.environ.copy()
     env["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
-    subdir = model_subdir or f"eka1-w4a16-{method}-gs{group_size}"
-    model_dir = f"{VOL_PATH}/{subdir}"
-    tag = subdir.replace("/", "_")
-    out_file = f"{RESULTS_DIR}/gsm8k_{tag}_t{max_tokens}_24gb.json"
+    model_dir = f"{VOL_PATH}/{model_subdir}"
+    tag = model_subdir.replace("/", "_")
+    out_file = (
+        f"{RESULTS_DIR}/gsm8k_strict_{tag}_off{offset}_n{num_gsm8k}"
+        f"_t{max_tokens}_temp{temperature}_s{seed}_{reasoning_effort}_A10G.json"
+    )
     cmd = [
         sys.executable,
         "/app/scripts/eval_gsm8k_indic.py",
@@ -306,10 +314,297 @@ def _eval_gsm8k_w4a16(
         model_dir,
         "--out",
         out_file,
+        "--offset",
+        str(offset),
         "--num-gsm8k",
         str(num_gsm8k),
         "--max-tokens",
         str(max_tokens),
+        "--temperature",
+        str(temperature),
+        "--top-p",
+        str(top_p),
+        "--seed",
+        str(seed),
+        "--reasoning-effort",
+        reasoning_effort,
+        "--max-model-len",
+        str(max_model_len),
+        "--gpu-mem-util",
+        "0.91",
+        "--max-num-batched-tokens",
+        "2048",
+        "--max-num-seqs",
+        "16",
+    ]
+    if offset > 0:
+        cmd.append("--skip-indic")
+    subprocess.check_call(cmd, env=env)
+    vol.commit()
+    return out_file
+
+
+@app.function(
+    image=gpu_image,
+    gpu="A100-80GB",
+    volumes={VOL_PATH: vol},
+    cpu=4,
+    memory=65536,
+    timeout=14400,
+    retries=1,
+)
+def _eval_gsm8k_bf16(
+    offset: int = 0,
+    num_gsm8k: int = 100,
+    max_tokens: int = 4096,
+    temperature: float = 0.7,
+    top_p: float = 1.0,
+    seed: int = 42,
+    reasoning_effort: str = "max",
+    max_model_len: int = 8192,
+) -> str:
+    out_file = (
+        f"{RESULTS_DIR}/gsm8k_strict_bf16_off{offset}_n{num_gsm8k}"
+        f"_t{max_tokens}_temp{temperature}_s{seed}_{reasoning_effort}_A100.json"
+    )
+    cmd = [
+        sys.executable,
+        "/app/scripts/eval_gsm8k_indic.py",
+        "--model",
+        BF16_DIR,
+        "--out",
+        out_file,
+        "--offset",
+        str(offset),
+        "--num-gsm8k",
+        str(num_gsm8k),
+        "--max-tokens",
+        str(max_tokens),
+        "--temperature",
+        str(temperature),
+        "--top-p",
+        str(top_p),
+        "--seed",
+        str(seed),
+        "--reasoning-effort",
+        reasoning_effort,
+        "--max-model-len",
+        str(max_model_len),
+        "--gpu-mem-util",
+        "0.90",
+    ]
+    if offset > 0:
+        cmd.append("--skip-indic")
+    subprocess.check_call(cmd)
+    vol.commit()
+    return out_file
+
+
+@app.function(image=cpu_image, volumes={VOL_PATH: vol}, cpu=2, memory=4096, timeout=600)
+def _merge_gsm8k_shards(shard_files: list[str], merged_out: str) -> str:
+    sys.path.insert(0, "/app/scripts")
+    from eval_gsm8k_indic import merge_shards
+
+    merge_shards([pathlib.Path(p) for p in shard_files], pathlib.Path(merged_out))
+    vol.commit()
+    return merged_out
+
+
+@app.function(
+    image=gpu_image,
+    gpu="A10G",
+    volumes={VOL_PATH: vol},
+    cpu=4,
+    memory=32768,
+    timeout=14400,
+    retries=1,
+)
+def _gen_humaneval_w4a16(
+    model_subdir: str = "eka1-w4a16-mse-clip-gs64-marlin128",
+    limit: int = 164,
+    n_samples: int = 4,
+    max_tokens: int = 6144,
+    temperature: float = 0.7,
+    top_p: float = 1.0,
+    seed: int = 42,
+    reasoning_effort: str = "max",
+    max_model_len: int = 8192,
+) -> tuple[str, str]:
+    """GPU-only HumanEval generation. Never executes model code on the /vol container."""
+    env = os.environ.copy()
+    env["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
+    model_dir = f"{VOL_PATH}/{model_subdir}"
+    tag = model_subdir.replace("/", "_")
+    stem = (
+        f"humaneval_strict_{tag}_n{limit}x{n_samples}"
+        f"_t{max_tokens}_temp{temperature}_s{seed}_{reasoning_effort}_A10G"
+    )
+    raw_file = f"{RESULTS_DIR}/{stem}.raw.jsonl"
+    cmd = [
+        sys.executable,
+        "/app/scripts/eval_humaneval_milu.py",
+        "humaneval-gen",
+        "--model",
+        model_dir,
+        "--raw-out",
+        raw_file,
+        "--limit",
+        str(limit),
+        "--n-samples",
+        str(n_samples),
+        "--max-tokens",
+        str(max_tokens),
+        "--temperature",
+        str(temperature),
+        "--top-p",
+        str(top_p),
+        "--seed",
+        str(seed),
+        "--reasoning-effort",
+        reasoning_effort,
+        "--max-model-len",
+        str(max_model_len),
+        "--gpu-mem-util",
+        "0.91",
+        "--max-num-batched-tokens",
+        "2048",
+        "--max-num-seqs",
+        "16",
+    ]
+    subprocess.check_call(cmd, env=env)
+    vol.commit()
+    return stem, pathlib.Path(raw_file).read_text(encoding="utf-8")
+
+
+@app.function(
+    image=gpu_image,
+    gpu="A100-80GB",
+    volumes={VOL_PATH: vol},
+    cpu=4,
+    memory=65536,
+    timeout=14400,
+    retries=1,
+)
+def _gen_humaneval_bf16(
+    limit: int = 164,
+    n_samples: int = 4,
+    max_tokens: int = 6144,
+    temperature: float = 0.7,
+    top_p: float = 1.0,
+    seed: int = 42,
+    reasoning_effort: str = "max",
+    max_model_len: int = 8192,
+) -> tuple[str, str]:
+    """GPU-only HumanEval BF16 generation. Never executes model code on the /vol container."""
+    stem = (
+        f"humaneval_strict_bf16_n{limit}x{n_samples}"
+        f"_t{max_tokens}_temp{temperature}_s{seed}_{reasoning_effort}_A100"
+    )
+    raw_file = f"{RESULTS_DIR}/{stem}.raw.jsonl"
+    cmd = [
+        sys.executable,
+        "/app/scripts/eval_humaneval_milu.py",
+        "humaneval-gen",
+        "--model",
+        BF16_DIR,
+        "--raw-out",
+        raw_file,
+        "--limit",
+        str(limit),
+        "--n-samples",
+        str(n_samples),
+        "--max-tokens",
+        str(max_tokens),
+        "--temperature",
+        str(temperature),
+        "--top-p",
+        str(top_p),
+        "--seed",
+        str(seed),
+        "--reasoning-effort",
+        reasoning_effort,
+        "--max-model-len",
+        str(max_model_len),
+        "--gpu-mem-util",
+        "0.90",
+    ]
+    subprocess.check_call(cmd)
+    vol.commit()
+    return stem, pathlib.Path(raw_file).read_text(encoding="utf-8")
+
+
+@app.function(
+    image=cpu_image,
+    cpu=4,
+    memory=4096,
+    timeout=1800,
+    # CRITICAL: NO /vol volume mounted! Untrusted LLM-generated Python cannot touch checkpoints.
+)
+def _grade_humaneval_isolated(raw_jsonl_text: str, timeout_sec: float = 5.0) -> str:
+    import tempfile
+
+    sys.path.insert(0, "/app/scripts")
+    from eval_humaneval_milu import grade_humaneval_raw
+
+    with tempfile.TemporaryDirectory() as tmp:
+        raw_p = pathlib.Path(tmp) / "raw.jsonl"
+        out_p = pathlib.Path(tmp) / "graded.json"
+        raw_p.write_text(raw_jsonl_text, encoding="utf-8")
+        grade_humaneval_raw(raw_p, out_p, timeout_sec=timeout_sec)
+        return out_p.read_text(encoding="utf-8")
+
+
+@app.function(image=cpu_image, volumes={VOL_PATH: vol}, cpu=1, memory=2048, timeout=300)
+def _save_result_to_vol(filename: str, content: str) -> str:
+    dst = pathlib.Path(RESULTS_DIR) / filename
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    dst.write_text(content, encoding="utf-8")
+    vol.commit()
+    return str(dst)
+
+
+@app.function(
+    image=gpu_image,
+    gpu="A10G",
+    volumes={VOL_PATH: vol},
+    cpu=4,
+    memory=32768,
+    timeout=7200,
+    retries=1,
+)
+def _eval_milu_w4a16(
+    hf_token: str,
+    model_subdir: str = "eka1-w4a16-mse-clip-gs64-marlin128",
+    per_lang: int = 500,
+    mode: str = "logprob",
+    enable_thinking: bool = False,
+    seed: int = 42,
+) -> str:
+    env = os.environ.copy()
+    env["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
+    env["HF_TOKEN"] = hf_token
+    model_dir = f"{VOL_PATH}/{model_subdir}"
+    tag = model_subdir.replace("/", "_")
+    submode = f"chat_{'think' if enable_thinking else 'direct'}" if mode == "chat" else "logprob_v2"
+    out_file = f"{RESULTS_DIR}/milu_strict_{tag}_p{per_lang}_{submode}_s{seed}_A10G.json"
+    cmd = [
+        sys.executable,
+        "/app/scripts/eval_humaneval_milu.py",
+        "milu",
+        "--model",
+        model_dir,
+        "--out",
+        out_file,
+        "--per-lang",
+        str(per_lang),
+        "--mode",
+        mode,
+        "--seed",
+        str(seed),
+        "--max-tokens",
+        "1024" if enable_thinking else "256",
+        "--temperature",
+        "0.7" if enable_thinking else "0.0",
         "--max-model-len",
         "8192",
         "--gpu-mem-util",
@@ -319,8 +614,11 @@ def _eval_gsm8k_w4a16(
         "--max-num-seqs",
         "32",
     ]
+    if enable_thinking:
+        cmd.append("--enable-thinking")
     subprocess.check_call(cmd, env=env)
     vol.commit()
+    return out_file
 
 
 @app.function(
@@ -329,28 +627,383 @@ def _eval_gsm8k_w4a16(
     volumes={VOL_PATH: vol},
     cpu=4,
     memory=65536,
-    timeout=3600,
+    timeout=7200,
+    retries=1,
 )
-def _eval_gsm8k_bf16(num_gsm8k: int = 100, max_tokens: int = 4096) -> None:
-    out_file = f"{RESULTS_DIR}/gsm8k_bf16_t{max_tokens}_A100.json"
+def _eval_milu_bf16(
+    hf_token: str,
+    per_lang: int = 500,
+    mode: str = "logprob",
+    enable_thinking: bool = False,
+    seed: int = 42,
+) -> str:
+    env = os.environ.copy()
+    env["HF_TOKEN"] = hf_token
+    submode = f"chat_{'think' if enable_thinking else 'direct'}" if mode == "chat" else "logprob_v2"
+    out_file = f"{RESULTS_DIR}/milu_strict_bf16_p{per_lang}_{submode}_s{seed}_A100.json"
     cmd = [
         sys.executable,
-        "/app/scripts/eval_gsm8k_indic.py",
+        "/app/scripts/eval_humaneval_milu.py",
+        "milu",
         "--model",
         BF16_DIR,
         "--out",
         out_file,
-        "--num-gsm8k",
-        str(num_gsm8k),
+        "--per-lang",
+        str(per_lang),
+        "--mode",
+        mode,
+        "--seed",
+        str(seed),
         "--max-tokens",
-        str(max_tokens),
+        "1024" if enable_thinking else "256",
+        "--temperature",
+        "0.7" if enable_thinking else "0.0",
         "--max-model-len",
         "8192",
         "--gpu-mem-util",
         "0.90",
     ]
-    subprocess.check_call(cmd)
+    if enable_thinking:
+        cmd.append("--enable-thinking")
+    subprocess.check_call(cmd, env=env)
     vol.commit()
+    return out_file
+
+
+@app.cls(
+    image=gpu_image,
+    gpu="A10G",
+    volumes={VOL_PATH: vol},
+    cpu=4,
+    memory=32768,
+    scaledown_window=180,
+    timeout=1800,
+)
+class Eka1ChatServer:
+    """Interactive single-24GB Marlin W4A16 EKA-1 chat server (auto-scales to 0 in 3 min)."""
+
+    @modal.enter()
+    def load_model(self) -> None:
+        import time as _t
+        import torch
+        from vllm import LLM
+
+        os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
+        model_dir = f"{VOL_PATH}/eka1-w4a16-mse-clip-gs64-marlin128"
+        t0 = _t.perf_counter()
+        self.llm = LLM(
+            model=model_dir,
+            trust_remote_code=True,
+            dtype="bfloat16",
+            max_model_len=32768,
+            tensor_parallel_size=1,
+            gpu_memory_utilization=0.91,
+            max_num_batched_tokens=1024,
+            max_num_seqs=8,
+        )
+        tok = self.llm.get_tokenizer()
+        self.stop_ids = [
+            tid
+            for t in ("<|user|>", "<|observation|>", "<|system|>")
+            if isinstance((tid := tok.convert_tokens_to_ids(t)), int) and tid >= 0
+        ]
+        self.gpu_name = torch.cuda.get_device_name(0)
+        self.load_sec = round(_t.perf_counter() - t0, 1)
+
+    @modal.method()
+    def generate(
+        self,
+        messages: list[dict[str, str]],
+        temperature: float = 0.7,
+        top_p: float = 1.0,
+        max_tokens: int = 2048,
+        enable_thinking: bool = True,
+        reasoning_effort: str = "medium",
+    ) -> dict[str, object]:
+        import time as _t
+        from vllm import SamplingParams
+
+        sp = SamplingParams(
+            temperature=temperature,
+            top_p=top_p,
+            max_tokens=max_tokens,
+            stop_token_ids=self.stop_ids,
+        )
+        chat_kwargs: dict[str, object] = {"enable_thinking": enable_thinking}
+        if enable_thinking:
+            chat_kwargs["reasoning_effort"] = reasoning_effort
+
+        t0 = _t.perf_counter()
+        out = self.llm.chat([messages], sp, chat_template_kwargs=chat_kwargs)[0].outputs[0]
+        dt = _t.perf_counter() - t0
+        n_tok = len(out.token_ids)
+        return {
+            "text": out.text,
+            "tokens": n_tok,
+            "elapsed_sec": round(dt, 2),
+            "tok_s": round(n_tok / max(dt, 1e-6), 1),
+            "finish_reason": out.finish_reason,
+            "gpu": self.gpu_name,
+        }
+
+
+def _trim_chat_history(history: list[dict[str, str]], max_chars: int = 60000) -> None:
+    """Drop oldest user/assistant turns if history grows close to max_model_len."""
+    while len(history) > 2 and sum(len(m["content"]) for m in history) > max_chars:
+        history.pop(0)
+        if history and history[0]["role"] == "assistant":
+            history.pop(0)
+
+
+@app.local_entrypoint()
+def chat_eka1(
+    temperature: float = 0.7,
+    max_tokens: int = 2048,
+    reasoning_effort: str = "medium",
+) -> None:
+    """Interactive terminal chat with your 24GB Marlin EKA-1 on Modal (pinned A10G)."""
+    server = Eka1ChatServer()
+    history: list[dict[str, str]] = []
+    show_think = True
+    enable_thinking = True
+    effort = reasoning_effort
+    temp = temperature
+
+    print(
+        "\n=== EKA-1-24GB Marlin Interactive Chat (Single 24GB A10G on Modal) ===\n"
+        "Commands: /quit | /reset | /think (toggle showing <think>) | "
+        "/nothink (toggle thinking mode) | /effort low|medium|high|max | /temp 0.7\n"
+        "First message loads the 17.85 GB Marlin weights (~3 min); replies after that are instant!\n",
+        flush=True,
+    )
+    while True:
+        try:
+            user_msg = input("You > ").strip()
+        except (EOFError, KeyboardInterrupt):
+            print("\nExiting chat.")
+            break
+        if not user_msg:
+            continue
+        if user_msg in {"/quit", "/exit", "exit", "quit"}:
+            print("Exiting chat (Modal container auto-scales to 0 cleanly).")
+            break
+        if user_msg == "/reset":
+            history.clear()
+            print("[History cleared]\n")
+            continue
+        if user_msg == "/think":
+            show_think = not show_think
+            print(f"[show_think = {show_think}]\n")
+            continue
+        if user_msg == "/nothink":
+            enable_thinking = not enable_thinking
+            print(f"[enable_thinking = {enable_thinking}]\n")
+            continue
+        if user_msg.startswith("/effort "):
+            val = user_msg.split(None, 1)[1].strip().lower()
+            if val in {"low", "medium", "high", "max"}:
+                effort = val
+                print(f"[reasoning_effort = {effort}]\n")
+            else:
+                print("[Use: /effort low|medium|high|max]\n")
+            continue
+        if user_msg.startswith("/temp "):
+            try:
+                temp = float(user_msg.split(None, 1)[1].strip())
+                print(f"[temperature = {temp}]\n")
+            except ValueError:
+                print("[Invalid float]\n")
+            continue
+
+        history.append({"role": "user", "content": user_msg})
+        _trim_chat_history(history)
+        try:
+            res = server.generate.remote(
+                history,
+                temperature=temp,
+                max_tokens=max_tokens,
+                enable_thinking=enable_thinking,
+                reasoning_effort=effort,
+            )
+        except Exception as exc:
+            history.pop()
+            print(f"\n[ERROR calling Modal server: {exc}]\n", flush=True)
+            continue
+
+        raw = str(res["text"])
+        finish = str(res["finish_reason"])
+        if "</think>" in raw:
+            think_part, answer_part = raw.split("</think>", 1)
+            if show_think:
+                print(f"\n[think]\n{think_part.strip()}\n[/think]\n")
+            print(f"EKA-1 > {answer_part.strip()}")
+            history.append({"role": "assistant", "content": answer_part.strip()})
+        elif enable_thinking and finish != "stop":
+            print(f"\n[Cut off inside <think> at {res['tokens']} tokens — not added to history]")
+            if show_think:
+                print(raw.strip()[:800] + ("..." if len(raw) > 800 else ""))
+            history.pop()
+        else:
+            print(f"\nEKA-1 > {raw.strip()}")
+            history.append({"role": "assistant", "content": raw.strip()})
+        print(
+            f"  ({res['gpu']} | {res['tokens']} toks in {res['elapsed_sec']}s = "
+            f"{res['tok_s']} tok/s | finish={finish})\n",
+            flush=True,
+        )
+
+
+@app.local_entrypoint()
+def eval_humaneval_marlin(
+    limit: int = 164,
+    n_samples: int = 4,
+    max_tokens: int = 8192,
+    max_model_len: int = 12288,
+    temperature: float = 0.7,
+    seed: int = 42,
+    reasoning_effort: str = "max",
+) -> None:
+    stem, raw_text = _gen_humaneval_w4a16.remote(
+        limit=limit,
+        n_samples=n_samples,
+        max_tokens=max_tokens,
+        max_model_len=max_model_len,
+        temperature=temperature,
+        seed=seed,
+        reasoning_effort=reasoning_effort,
+    )
+    graded_json = _grade_humaneval_isolated.remote(raw_text)
+    vol_path = _save_result_to_vol.remote(f"{stem}.json", graded_json)
+    local_out = ROOT / "eval_results" / f"{stem}.json"
+    local_out.write_text(graded_json, encoding="utf-8")
+    print(f"Saved isolated-graded HumanEval -> {local_out} and {vol_path}")
+
+
+@app.local_entrypoint()
+def eval_humaneval_bf16(
+    limit: int = 164,
+    n_samples: int = 4,
+    max_tokens: int = 8192,
+    max_model_len: int = 12288,
+    temperature: float = 0.7,
+    seed: int = 42,
+    reasoning_effort: str = "max",
+) -> None:
+    stem, raw_text = _gen_humaneval_bf16.remote(
+        limit=limit,
+        n_samples=n_samples,
+        max_tokens=max_tokens,
+        max_model_len=max_model_len,
+        temperature=temperature,
+        seed=seed,
+        reasoning_effort=reasoning_effort,
+    )
+    graded_json = _grade_humaneval_isolated.remote(raw_text)
+    vol_path = _save_result_to_vol.remote(f"{stem}.json", graded_json)
+    local_out = ROOT / "eval_results" / f"{stem}.json"
+    local_out.write_text(graded_json, encoding="utf-8")
+    print(f"Saved isolated-graded HumanEval BF16 -> {local_out} and {vol_path}")
+
+
+@app.function(
+    image=gpu_image,
+    gpu="A10G",
+    volumes={VOL_PATH: vol},
+    cpu=4,
+    memory=32768,
+    timeout=3600,
+)
+def _bench_systems_a10g(repeats: int = 3) -> str:
+    """Run warmed-up 3x Triton vs Marlin + NVML VRAM benchmark on the SAME A10G host."""
+    import json as _json
+
+    env = os.environ.copy()
+    env["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
+
+    triton_out = f"{RESULTS_DIR}/systems_triton_warmed{repeats}x_A10G.json"
+    marlin_out = f"{RESULTS_DIR}/systems_marlin_warmed{repeats}x_A10G.json"
+    combined_out = f"{RESULTS_DIR}/systems_triton_vs_marlin_warmed{repeats}x_A10G.json"
+
+    for label, subdir, out_p in [
+        ("triton_unpadded", "eka1-w4a16-mse-clip-gs64", triton_out),
+        ("marlin_pad128", "eka1-w4a16-mse-clip-gs64-marlin128", marlin_out),
+    ]:
+        subprocess.check_call(
+            [
+                sys.executable,
+                "/app/scripts/bench_triton_vs_marlin.py",
+                "--model",
+                f"{VOL_PATH}/{subdir}",
+                "--label",
+                label,
+                "--out",
+                out_p,
+                "--repeats",
+                str(repeats),
+                "--max-model-len",
+                "65536",
+                "--contexts",
+                "1024,16384,61440",
+            ],
+            env=env,
+        )
+
+    t_rep = _json.loads(pathlib.Path(triton_out).read_text(encoding="utf-8"))
+    m_rep = _json.loads(pathlib.Path(marlin_out).read_text(encoding="utf-8"))
+    speedup = round(m_rep["batch_12_median_tok_s"] / max(t_rep["batch_12_median_tok_s"], 1e-6), 2)
+    combined = {
+        "benchmark": "systems_triton_vs_marlin_same_gpu",
+        "repeats": repeats,
+        "warmed_up": True,
+        "batch_12_median_speedup_x": speedup,
+        "triton": t_rep,
+        "marlin": m_rep,
+    }
+    pathlib.Path(combined_out).write_text(_json.dumps(combined, indent=2) + "\n", encoding="utf-8")
+    vol.commit()
+    print(
+        f"\n=== WARMED {repeats}x SAME-GPU SUMMARY ===\n"
+        f"  Triton median batch12: {t_rep['batch_12_median_tok_s']} tok/s | "
+        f"NVML peak={t_rep['nvml_peak_vram_gib']} GiB\n"
+        f"  Marlin median batch12: {m_rep['batch_12_median_tok_s']} tok/s | "
+        f"NVML peak={m_rep['nvml_peak_vram_gib']} GiB\n"
+        f"  Speedup (Marlin / Triton): {speedup}x",
+        flush=True,
+    )
+    return combined_out
+
+
+@app.local_entrypoint()
+def bench_systems_a10g(repeats: int = 3) -> None:
+    out = _bench_systems_a10g.remote(repeats=repeats)
+    print("Saved systems comparison:", out)
+
+
+@app.local_entrypoint()
+def eval_milu_marlin(
+    per_lang: int = 500, mode: str = "logprob", enable_thinking: bool = False, seed: int = 42
+) -> None:
+    token = _read_local_hf_token()
+    if not token:
+        raise SystemExit("HF_TOKEN missing in .env")
+    out = _eval_milu_w4a16.remote(
+        token, per_lang=per_lang, mode=mode, enable_thinking=enable_thinking, seed=seed
+    )
+    print("Saved MILU Marlin:", out)
+
+
+@app.local_entrypoint()
+def eval_milu_bf16(
+    per_lang: int = 500, mode: str = "logprob", enable_thinking: bool = False, seed: int = 42
+) -> None:
+    token = _read_local_hf_token()
+    if not token:
+        raise SystemExit("HF_TOKEN missing in .env")
+    out = _eval_milu_bf16.remote(
+        token, per_lang=per_lang, mode=mode, enable_thinking=enable_thinking, seed=seed
+    )
+    print("Saved MILU BF16:", out)
 
 
 @app.local_entrypoint()
@@ -359,25 +1012,97 @@ def probe_marlin() -> None:
 
 
 @app.local_entrypoint()
-def eval_gsm8k_w4a16(
-    method: str = "mse-clip",
-    group_size: int = 64,
+def eval_gsm8k_pilot_marlin(
     num_gsm8k: int = 100,
     max_tokens: int = 4096,
-    model_subdir: str = "",
+    temperature: float = 0.7,
+    seed: int = 42,
+    reasoning_effort: str = "max",
+    max_model_len: int = 8192,
 ) -> None:
-    _eval_gsm8k_w4a16.remote(
-        method=method,
-        group_size=group_size,
+    """Fast 100-q pilot to verify cap-hit rate <3% before full 1,319 run."""
+    out = _eval_gsm8k_w4a16.remote(
+        offset=0,
         num_gsm8k=num_gsm8k,
         max_tokens=max_tokens,
-        model_subdir=model_subdir or None,
+        temperature=temperature,
+        seed=seed,
+        reasoning_effort=reasoning_effort,
+        max_model_len=max_model_len,
     )
+    print("Saved GSM8K pilot Marlin:", out)
 
 
 @app.local_entrypoint()
-def eval_gsm8k_bf16(num_gsm8k: int = 100, max_tokens: int = 4096) -> None:
-    _eval_gsm8k_bf16.remote(num_gsm8k=num_gsm8k, max_tokens=max_tokens)
+def eval_gsm8k_pilot_bf16(
+    num_gsm8k: int = 100,
+    max_tokens: int = 4096,
+    temperature: float = 0.7,
+    seed: int = 42,
+    reasoning_effort: str = "max",
+    max_model_len: int = 8192,
+) -> None:
+    """Fast 100-q BF16 pilot to verify cap-hit rate <3% and ~92% baseline calibration."""
+    out = _eval_gsm8k_bf16.remote(
+        offset=0,
+        num_gsm8k=num_gsm8k,
+        max_tokens=max_tokens,
+        temperature=temperature,
+        seed=seed,
+        reasoning_effort=reasoning_effort,
+        max_model_len=max_model_len,
+    )
+    print("Saved GSM8K pilot BF16:", out)
+
+
+@app.local_entrypoint()
+def eval_gsm8k_full_marlin(
+    max_tokens: int = 8192,
+    temperature: float = 0.7,
+    seed: int = 42,
+    reasoning_effort: str = "max",
+    max_model_len: int = 12288,
+    shards: int = 4,
+) -> None:
+    """Sharded full 1,319-question strict GSM8K on pinned A10G (crash-safe + parallel)."""
+    total = 1319
+    chunk = (total + shards - 1) // shards
+    jobs = []
+    for off in range(0, total, chunk):
+        n = min(chunk, total - off)
+        jobs.append((off, n, max_tokens, temperature, 1.0, seed, reasoning_effort, max_model_len))
+    shard_files = list(_eval_gsm8k_w4a16.starmap(jobs))
+    merged = (
+        f"{RESULTS_DIR}/gsm8k_strict_marlin128_full1319"
+        f"_t{max_tokens}_temp{temperature}_s{seed}_{reasoning_effort}_A10G.json"
+    )
+    _merge_gsm8k_shards.remote(shard_files, merged)
+    print("Merged full GSM8K Marlin:", merged)
+
+
+@app.local_entrypoint()
+def eval_gsm8k_full_bf16(
+    max_tokens: int = 8192,
+    temperature: float = 0.7,
+    seed: int = 42,
+    reasoning_effort: str = "max",
+    max_model_len: int = 12288,
+    shards: int = 2,
+) -> None:
+    """Sharded full 1,319-question strict GSM8K BF16 on A100-80GB."""
+    total = 1319
+    chunk = (total + shards - 1) // shards
+    jobs = []
+    for off in range(0, total, chunk):
+        n = min(chunk, total - off)
+        jobs.append((off, n, max_tokens, temperature, 1.0, seed, reasoning_effort, max_model_len))
+    shard_files = list(_eval_gsm8k_bf16.starmap(jobs))
+    merged = (
+        f"{RESULTS_DIR}/gsm8k_strict_bf16_full1319"
+        f"_t{max_tokens}_temp{temperature}_s{seed}_{reasoning_effort}_A100.json"
+    )
+    _merge_gsm8k_shards.remote(shard_files, merged)
+    print("Merged full GSM8K BF16:", merged)
 
 
 @app.local_entrypoint()
@@ -481,7 +1206,7 @@ def upload_hf_marlin(
 
 
 PR_TITLE = (
-    "vllm_patch: unlock quantized FusedMoE (W4A16/FP8) + optional lossless 128-aligned Marlin padding"
+    "vllm_patch: unlock quantized FusedMoE (W4A16/FP8) + optional 128-aligned Marlin padding"
 )
 
 PR_DESCRIPTION = """### Summary
@@ -493,31 +1218,13 @@ This minimal, backward-compatible patch to `vllm_patch/eka_v1.py` makes two surg
    - Because `down_proj` (`w2`) is linear with `bias=False`, `w2(p * act) == p * w2(act)` up to 1 BF16 rounding ULP.
    - **Fix:** Default `apply_router_weight_on_activation` to `True` when `quant_config is None` and `False` when quantized (with an `EKA_ROUTER_WEIGHT_ON_ACT=0|1` env override). Unquantized BF16 stays **100% bit-exact** with Megatron and passes `test_hotpatch.py check`.
 
-2. **Optional lossless 128-aligned padding to unlock fused Marlin W4A16 (`3.20x` batch speedup):**
+2. **Optional 128-aligned padding to unlock fused Marlin W4A16 (`3.38x` warmed batch speedup):**
    - EKA-1's native routed expert dims (`moe_latent_size=1344 = 21*64`, `moe_intermediate_size=1856 = 29*64`) are odd multiples of 64, failing vLLM Marlin's `min_thread_k=128` check on both `w13` and `w2` and forcing fallback to `TritonWNA16Experts`.
-   - **Fix:** If a quantized checkpoint's `config.json` sets optional `moe_marlin_pad_latent_size` (e.g. `1408`) and `moe_marlin_pad_intermediate_size` (e.g. `1920`), `_LatentProjThenNorm` zero-pads activations **after** `fc1_latent_norm` (preserving exact RMSNorm statistics) and `_LatentNormThenProj` slices back to `1344` **before** `fc2_latent_norm`. When these fields are absent (all standard checkpoints), behavior is a complete no-op.
+   - **Fix:** If a quantized checkpoint's `config.json` sets optional `moe_marlin_pad_latent_size` (e.g. `1408`) and `moe_marlin_pad_intermediate_size` (e.g. `1920`), `_LatentProjThenNorm` zero-pads activations **after** `fc1_latent_norm` (preserving exact RMSNorm statistics) and `_LatentNormThenProj` slices back to `1344` **before** `fc2_latent_norm` (exact in real arithmetic; kernel accumulation numerics differ slightly). When these fields are absent (all standard checkpoints), behavior is a complete no-op.
 
-### Verified Benchmarks (vLLM 0.31.0, full `max_model_len=65536`)
-
-All 24 GB runs were benchmarked on a single **NVIDIA A10G (24 GB)** using a mixed-precision W4A16-MoE checkpoint where all 23 Mamba-2, 6 MLA, 23 shared experts, latent projections/norms, FP32 routers, and 256K `embed_tokens`/`lm_head` (`6.05 GB`, 12.82%) stay untouched BF16/FP32 and only the 23x128 routed experts (`87.18%`) are quantized (`group_size=64`, data-free MSE-clip):
-
-| Metric | Official BF16 (`A100-80GB`) | W4A16 Triton (`1x 24 GB A10G`) | **W4A16 Marlin (`1x 24 GB A10G`)** |
-| :--- | :---: | :---: | :---: |
-| **Loaded Weight VRAM** | `48.23 GiB` | `17.23 GiB` | **`18.27 GiB`** |
-| **MoE Kernel** | Unquantized Triton | `TritonWNA16Experts` | **`MarlinExperts` (Fused CUDA)** |
-| **Overall PPL (En/Hi/Hinglish/Code)** | `7.9426` | `8.0256` (`+1.04%`) | **`8.0855` (`+1.80%`)** |
-| **Hindi / Python PPL** | `4.8386` / `1.4936` | `4.8571` / `1.4816` | **`4.9120` / `1.4936` (`+0.0000`)** |
-| **GSM8K (100-q, `t=4096`, greedy)** | `82/100` (`75/75` fin) | `79/100` (`68/70` fin) | **`83/100` (`71/72 = 98.6%` fin)** |
-| **Indic Math (`hi/bn/ta/te/kn`)** | `5/5` | `5/5` | **`5/5`** |
-| **12-Prompt Batch Throughput** | `420.78 tok/s` | `69.82 tok/s` | **`223.64 tok/s` (`3.20x` vs Triton)** |
-| **Decode Speed (1K -> 61.4K)** | — | `51.65 -> 51.63 tok/s` | **`68.44 -> 67.84 tok/s` (`+32.5%`, flat 60K)** |
-| **Warm TTFT (4K / 16K / 61.4K)** | — | `167.6 / 155.5 / 359.8 ms` | **`98.6 / 100.1 / 289.5 ms`** |
-
-*(Side note for future EKA models: choosing 128-aligned `moe_latent_size` / `moe_intermediate_size` at training time unlocks Marlin W4A16 out of the box with zero padding!)*
-
-### Links & Reproducibility
+### Links & Verified Strict Benchmarks
 - Quantized Marlin 24 GB checkpoint: https://huggingface.co/skhmn/EKA-1-W4A16-Marlin-24GB
-- Quantizer, patch, and raw benchmark JSONs: https://github.com/sukhman31/eka1-24gb
+- Full strict GSM8K-1319, HumanEval 164x4, MILU-5500, and warmed 3x same-GPU systems JSONs: https://github.com/sukhman31/eka1-24gb
 """
 
 

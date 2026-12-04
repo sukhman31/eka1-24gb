@@ -1,0 +1,5611 @@
+{
+  "benchmark": "humaneval_strict",
+  "model": "/vol/eka1-bf16",
+  "gpu": "NVIDIA A100 80GB PCIe",
+  "load_sec": 313.66,
+  "gen_sec": 500.43,
+  "gen_tok_s": 3207.52,
+  "strict_scoring": true,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 1.0,
+    "seed": 42,
+    "max_tokens": 8192,
+    "reasoning_effort": "max",
+    "stop_token_ids": [
+      60,
+      62,
+      35
+    ]
+  },
+  "n_tasks": 164,
+  "n_samples_per_task": 4,
+  "total_samples": 656,
+  "total_passed": 586,
+  "pass_at_1_pct": 89.33,
+  "sample_wilson_ci95_pct": [
+    86.73,
+    91.47
+  ],
+  "truncated_samples": 50,
+  "truncated_pct": 7.62,
+  "unclosed_think_samples": 1,
+  "tasks": [
+    {
+      "task_id": "HumanEval/0",
+      "entry_point": "has_close_elements",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1461
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1287
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1177
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3898
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/1",
+      "entry_point": "separate_paren_groups",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2141
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2412
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1571
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2232
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/2",
+      "entry_point": "truncate_number",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1092
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 829
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 958
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 811
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/3",
+      "entry_point": "below_zero",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 692
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 758
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 701
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 706
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/4",
+      "entry_point": "mean_absolute_deviation",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2094
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1845
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1385
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 942
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/5",
+      "entry_point": "intersperse",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 901
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 877
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1021
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1220
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/6",
+      "entry_point": "parse_nested_parens",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2044
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1740
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2229
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1654
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/7",
+      "entry_point": "filter_by_substring",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1218
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1303
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1381
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 989
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/8",
+      "entry_point": "sum_product",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 738
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 708
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 715
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 745
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/9",
+      "entry_point": "rolling_max",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 902
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1083
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 909
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 927
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/10",
+      "entry_point": "make_palindrome",
+      "n_samples": 4,
+      "n_passed": 3,
+      "pass_at_1": 0.75,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": false,
+          "reason": "truncated",
+          "finish_reason": "length",
+          "tokens": 8192
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 5040
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2836
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3211
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/11",
+      "entry_point": "string_xor",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1622
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3399
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2644
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2135
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/12",
+      "entry_point": "longest",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1217
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2025
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 895
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 855
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/13",
+      "entry_point": "greatest_common_divisor",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1668
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2212
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1539
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1118
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/14",
+      "entry_point": "all_prefixes",
+      "n_samples": 4,
+      "n_passed": 3,
+      "pass_at_1": 0.75,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 781
+        },
+        {
+          "passed": false,
+          "reason": "AssertionError",
+          "finish_reason": "stop",
+          "tokens": 1422
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 712
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 559
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/15",
+      "entry_point": "string_sequence",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1414
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 805
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 687
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 544
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/16",
+      "entry_point": "count_distinct_characters",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 732
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 638
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 722
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 867
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/17",
+      "entry_point": "parse_music",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1946
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 942
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1961
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1257
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/18",
+      "entry_point": "how_many_times",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2028
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1761
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1682
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1354
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/19",
+      "entry_point": "sort_numbers",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1291
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 884
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1376
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1486
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/20",
+      "entry_point": "find_closest_elements",
+      "n_samples": 4,
+      "n_passed": 3,
+      "pass_at_1": 0.75,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1172
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1020
+        },
+        {
+          "passed": false,
+          "reason": "unclosed_think",
+          "finish_reason": "stop",
+          "tokens": 377
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1189
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/21",
+      "entry_point": "rescale_to_unit",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2800
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 794
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1177
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 979
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/22",
+      "entry_point": "filter_integers",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1271
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 945
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2060
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 964
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/23",
+      "entry_point": "strlen",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 451
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 496
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 504
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1223
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/24",
+      "entry_point": "largest_divisor",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3423
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 4680
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3023
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2880
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/25",
+      "entry_point": "factorize",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2139
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2630
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3907
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2361
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/26",
+      "entry_point": "remove_duplicates",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1376
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 916
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 859
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 832
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/27",
+      "entry_point": "flip_case",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1380
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 616
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 606
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1859
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/28",
+      "entry_point": "concatenate",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 433
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 490
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 515
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 599
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/29",
+      "entry_point": "filter_by_prefix",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 948
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1000
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1312
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 877
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/30",
+      "entry_point": "get_positive",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 867
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 574
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 645
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 674
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/31",
+      "entry_point": "is_prime",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1649
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1555
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2547
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1548
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/32",
+      "entry_point": "find_zero",
+      "n_samples": 4,
+      "n_passed": 0,
+      "pass_at_1": 0.0,
+      "any_passed": false,
+      "samples": [
+        {
+          "passed": false,
+          "reason": "truncated",
+          "finish_reason": "length",
+          "tokens": 8192
+        },
+        {
+          "passed": false,
+          "reason": "truncated",
+          "finish_reason": "length",
+          "tokens": 8192
+        },
+        {
+          "passed": false,
+          "reason": "truncated",
+          "finish_reason": "length",
+          "tokens": 8192
+        },
+        {
+          "passed": false,
+          "reason": "truncated",
+          "finish_reason": "length",
+          "tokens": 8192
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/33",
+      "entry_point": "sort_third",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1367
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2011
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1828
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2374
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/34",
+      "entry_point": "unique",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1185
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1032
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 887
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1149
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/35",
+      "entry_point": "max_element",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1266
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1287
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1654
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 915
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/36",
+      "entry_point": "fizz_buzz",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2085
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1899
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2551
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1925
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/37",
+      "entry_point": "sort_even",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1866
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1253
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2664
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1479
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/38",
+      "entry_point": "decode_cyclic",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2375
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2593
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1494
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3050
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/39",
+      "entry_point": "prime_fib",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 4896
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3772
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 4428
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 4621
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/40",
+      "entry_point": "triples_sum_to_zero",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 5391
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 5725
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 6446
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 5406
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/41",
+      "entry_point": "car_race_collision",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2095
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2492
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3780
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2997
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/42",
+      "entry_point": "incr_list",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 647
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 612
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 638
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 554
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/43",
+      "entry_point": "pairs_sum_to_zero",
+      "n_samples": 4,
+      "n_passed": 3,
+      "pass_at_1": 0.75,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1559
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2483
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 4014
+        },
+        {
+          "passed": false,
+          "reason": "truncated",
+          "finish_reason": "length",
+          "tokens": 8192
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/44",
+      "entry_point": "change_base",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1877
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2786
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2006
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3720
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/45",
+      "entry_point": "triangle_area",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1195
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 838
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1553
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 736
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/46",
+      "entry_point": "fib4",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2601
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2529
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3884
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2821
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/47",
+      "entry_point": "median",
+      "n_samples": 4,
+      "n_passed": 0,
+      "pass_at_1": 0.0,
+      "any_passed": false,
+      "samples": [
+        {
+          "passed": false,
+          "reason": "truncated",
+          "finish_reason": "length",
+          "tokens": 8192
+        },
+        {
+          "passed": false,
+          "reason": "truncated",
+          "finish_reason": "length",
+          "tokens": 8192
+        },
+        {
+          "passed": false,
+          "reason": "truncated",
+          "finish_reason": "length",
+          "tokens": 8192
+        },
+        {
+          "passed": false,
+          "reason": "truncated",
+          "finish_reason": "length",
+          "tokens": 8192
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/48",
+      "entry_point": "is_palindrome",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1192
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 764
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 705
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 740
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/49",
+      "entry_point": "modp",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1503
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1857
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1556
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1729
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/50",
+      "entry_point": "decode_shift",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1518
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1416
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1508
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1303
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/51",
+      "entry_point": "remove_vowels",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 937
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1125
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 839
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1012
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/52",
+      "entry_point": "below_threshold",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 670
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 715
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 750
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 641
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/53",
+      "entry_point": "add",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 784
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 973
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 488
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 5159
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/54",
+      "entry_point": "same_chars",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1802
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1153
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 7386
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2134
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/55",
+      "entry_point": "fib",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2482
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3831
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2105
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2620
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/56",
+      "entry_point": "correct_bracketing",
+      "n_samples": 4,
+      "n_passed": 2,
+      "pass_at_1": 0.5,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1086
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1372
+        },
+        {
+          "passed": false,
+          "reason": "truncated",
+          "finish_reason": "length",
+          "tokens": 8192
+        },
+        {
+          "passed": false,
+          "reason": "truncated",
+          "finish_reason": "length",
+          "tokens": 8192
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/57",
+      "entry_point": "monotonic",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1695
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1494
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2253
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2645
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/58",
+      "entry_point": "common",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 761
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 610
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 869
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 741
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/59",
+      "entry_point": "largest_prime_factor",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2142
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2653
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1941
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1397
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/60",
+      "entry_point": "sum_to_n",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 659
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 694
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 948
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 674
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/61",
+      "entry_point": "correct_bracketing",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 958
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1128
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 915
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1331
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/62",
+      "entry_point": "derivative",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1337
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1193
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1598
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1407
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/63",
+      "entry_point": "fibfib",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1882
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2912
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3485
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2808
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/64",
+      "entry_point": "vowels_count",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1394
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2291
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3958
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2659
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/65",
+      "entry_point": "circular_shift",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2875
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 414
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3586
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3482
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/66",
+      "entry_point": "digitSum",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 708
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 671
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 764
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 788
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/67",
+      "entry_point": "fruit_distribution",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3733
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2101
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 7146
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2381
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/68",
+      "entry_point": "pluck",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1365
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1701
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1997
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1623
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/69",
+      "entry_point": "search",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1050
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1528
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2762
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1053
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/70",
+      "entry_point": "strange_sort_list",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2774
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2025
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2705
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1755
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/71",
+      "entry_point": "triangle_area",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3717
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2849
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3612
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2858
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/72",
+      "entry_point": "will_it_fly",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 902
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1119
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 948
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 932
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/73",
+      "entry_point": "smallest_change",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1054
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1380
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1346
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 960
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/74",
+      "entry_point": "total_match",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1062
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 974
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1298
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1090
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/75",
+      "entry_point": "is_multiply_prime",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2247
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 848
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 4169
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1942
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/76",
+      "entry_point": "is_simple_power",
+      "n_samples": 4,
+      "n_passed": 1,
+      "pass_at_1": 0.25,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": false,
+          "reason": "truncated",
+          "finish_reason": "length",
+          "tokens": 8192
+        },
+        {
+          "passed": false,
+          "reason": "truncated",
+          "finish_reason": "length",
+          "tokens": 8192
+        },
+        {
+          "passed": false,
+          "reason": "truncated",
+          "finish_reason": "length",
+          "tokens": 8192
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 6512
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/77",
+      "entry_point": "iscube",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3291
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3158
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 4689
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 6877
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/78",
+      "entry_point": "hex_key",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 869
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1157
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 362
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 840
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/79",
+      "entry_point": "decimal_to_binary",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1028
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 935
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 888
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 988
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/80",
+      "entry_point": "is_happy",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1070
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1216
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1571
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1436
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/81",
+      "entry_point": "numerical_letter_grade",
+      "n_samples": 4,
+      "n_passed": 2,
+      "pass_at_1": 0.5,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": false,
+          "reason": "truncated",
+          "finish_reason": "length",
+          "tokens": 8192
+        },
+        {
+          "passed": false,
+          "reason": "truncated",
+          "finish_reason": "length",
+          "tokens": 8192
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 6259
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 6299
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/82",
+      "entry_point": "prime_length",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1131
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2282
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1215
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1163
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/83",
+      "entry_point": "starts_one_ends",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1177
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1729
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 4205
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1722
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/84",
+      "entry_point": "solve",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1895
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 906
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1941
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 641
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/85",
+      "entry_point": "add",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 980
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 812
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 873
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 946
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/86",
+      "entry_point": "anti_shuffle",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3948
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 4755
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2982
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3582
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/87",
+      "entry_point": "get_row",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2436
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2869
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1775
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1631
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/88",
+      "entry_point": "sort_array",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1647
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1346
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1746
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1407
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/89",
+      "entry_point": "encrypt",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1406
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1482
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2925
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1762
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/90",
+      "entry_point": "next_smallest",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1205
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1541
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1333
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2123
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/91",
+      "entry_point": "is_bored",
+      "n_samples": 4,
+      "n_passed": 2,
+      "pass_at_1": 0.5,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": false,
+          "reason": "AssertionError: Test 2",
+          "finish_reason": "stop",
+          "tokens": 1843
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 5314
+        },
+        {
+          "passed": false,
+          "reason": "AssertionError: Test 2",
+          "finish_reason": "stop",
+          "tokens": 3063
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2601
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/92",
+      "entry_point": "any_int",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1809
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2084
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2629
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1521
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/93",
+      "entry_point": "encode",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 4898
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3831
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 6260
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 4756
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/94",
+      "entry_point": "skjkasdkd",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2815
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2943
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3180
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2854
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/95",
+      "entry_point": "check_dict_case",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1518
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2891
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2176
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1644
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/96",
+      "entry_point": "count_up_to",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2226
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2858
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2523
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2115
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/97",
+      "entry_point": "multiply",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 692
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 931
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 844
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1039
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/98",
+      "entry_point": "count_upper",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 958
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1206
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1126
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1338
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/99",
+      "entry_point": "closest_integer",
+      "n_samples": 4,
+      "n_passed": 3,
+      "pass_at_1": 0.75,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": false,
+          "reason": "AssertionError: Test 3",
+          "finish_reason": "stop",
+          "tokens": 1859
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 6458
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 5757
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 4406
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/100",
+      "entry_point": "make_a_pile",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1393
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1223
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3184
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1688
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/101",
+      "entry_point": "words_string",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1393
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3675
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1770
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1007
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/102",
+      "entry_point": "choose_num",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1078
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1063
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1567
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3215
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/103",
+      "entry_point": "rounded_avg",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 416
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2122
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 452
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1718
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/104",
+      "entry_point": "unique_digits",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1109
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1605
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1806
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1303
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/105",
+      "entry_point": "by_length",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1789
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2331
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1041
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1890
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/106",
+      "entry_point": "f",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2315
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1860
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3976
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1756
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/107",
+      "entry_point": "even_odd_palindrome",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1231
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1228
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1413
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1358
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/108",
+      "entry_point": "count_nums",
+      "n_samples": 4,
+      "n_passed": 2,
+      "pass_at_1": 0.5,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": false,
+          "reason": "truncated",
+          "finish_reason": "length",
+          "tokens": 8192
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2164
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2341
+        },
+        {
+          "passed": false,
+          "reason": "truncated",
+          "finish_reason": "length",
+          "tokens": 8192
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/109",
+      "entry_point": "move_one_ball",
+      "n_samples": 4,
+      "n_passed": 2,
+      "pass_at_1": 0.5,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3411
+        },
+        {
+          "passed": false,
+          "reason": "truncated",
+          "finish_reason": "length",
+          "tokens": 8192
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2363
+        },
+        {
+          "passed": false,
+          "reason": "truncated",
+          "finish_reason": "length",
+          "tokens": 8192
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/110",
+      "entry_point": "exchange",
+      "n_samples": 4,
+      "n_passed": 3,
+      "pass_at_1": 0.75,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": false,
+          "reason": "truncated",
+          "finish_reason": "length",
+          "tokens": 8192
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3949
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3110
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1888
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/111",
+      "entry_point": "histogram",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1322
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2416
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1585
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1351
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/112",
+      "entry_point": "reverse_delete",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1229
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1213
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1342
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1363
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/113",
+      "entry_point": "odd_count",
+      "n_samples": 4,
+      "n_passed": 2,
+      "pass_at_1": 0.5,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1712
+        },
+        {
+          "passed": false,
+          "reason": "truncated",
+          "finish_reason": "length",
+          "tokens": 8192
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 7822
+        },
+        {
+          "passed": false,
+          "reason": "truncated",
+          "finish_reason": "length",
+          "tokens": 8192
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/114",
+      "entry_point": "minSubArraySum",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2413
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1388
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 391
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3702
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/115",
+      "entry_point": "max_fill",
+      "n_samples": 4,
+      "n_passed": 3,
+      "pass_at_1": 0.75,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": false,
+          "reason": "AssertionError: Error",
+          "finish_reason": "stop",
+          "tokens": 1587
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1425
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1140
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 921
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/116",
+      "entry_point": "sort_array",
+      "n_samples": 4,
+      "n_passed": 0,
+      "pass_at_1": 0.0,
+      "any_passed": false,
+      "samples": [
+        {
+          "passed": false,
+          "reason": "truncated",
+          "finish_reason": "length",
+          "tokens": 8192
+        },
+        {
+          "passed": false,
+          "reason": "truncated",
+          "finish_reason": "length",
+          "tokens": 8192
+        },
+        {
+          "passed": false,
+          "reason": "truncated",
+          "finish_reason": "length",
+          "tokens": 8192
+        },
+        {
+          "passed": false,
+          "reason": "AssertionError",
+          "finish_reason": "stop",
+          "tokens": 841
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/117",
+      "entry_point": "select_words",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2666
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2200
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2104
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3066
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/118",
+      "entry_point": "get_closest_vowel",
+      "n_samples": 4,
+      "n_passed": 2,
+      "pass_at_1": 0.5,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": false,
+          "reason": "AssertionError: Failed on 'yogurt': got 'g', expected 'u'",
+          "finish_reason": "stop",
+          "tokens": 3103
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1706
+        },
+        {
+          "passed": false,
+          "reason": "AssertionError",
+          "finish_reason": "stop",
+          "tokens": 992
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 637
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/119",
+      "entry_point": "match_parens",
+      "n_samples": 4,
+      "n_passed": 3,
+      "pass_at_1": 0.75,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3506
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3617
+        },
+        {
+          "passed": false,
+          "reason": "truncated",
+          "finish_reason": "length",
+          "tokens": 8192
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 5347
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/120",
+      "entry_point": "maximum",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2828
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1896
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2258
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 319
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/121",
+      "entry_point": "solution",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 850
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 726
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1036
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1023
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/122",
+      "entry_point": "add_elements",
+      "n_samples": 4,
+      "n_passed": 2,
+      "pass_at_1": 0.5,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 7108
+        },
+        {
+          "passed": false,
+          "reason": "truncated",
+          "finish_reason": "length",
+          "tokens": 8192
+        },
+        {
+          "passed": false,
+          "reason": "truncated",
+          "finish_reason": "length",
+          "tokens": 8192
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 6286
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/123",
+      "entry_point": "get_odd_collatz",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1687
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2499
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2266
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2737
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/124",
+      "entry_point": "valid_date",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2629
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2917
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2310
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2328
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/125",
+      "entry_point": "split_words",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2317
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2375
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2073
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2485
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/126",
+      "entry_point": "is_sorted",
+      "n_samples": 4,
+      "n_passed": 3,
+      "pass_at_1": 0.75,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3710
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1768
+        },
+        {
+          "passed": false,
+          "reason": "truncated",
+          "finish_reason": "length",
+          "tokens": 8192
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3270
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/127",
+      "entry_point": "intersection",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2563
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2967
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1942
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3914
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/128",
+      "entry_point": "prod_signs",
+      "n_samples": 4,
+      "n_passed": 3,
+      "pass_at_1": 0.75,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": false,
+          "reason": "AssertionError",
+          "finish_reason": "stop",
+          "tokens": 314
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 366
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 358
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2300
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/129",
+      "entry_point": "minPath",
+      "n_samples": 4,
+      "n_passed": 1,
+      "pass_at_1": 0.25,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2679
+        },
+        {
+          "passed": false,
+          "reason": "AssertionError",
+          "finish_reason": "stop",
+          "tokens": 2683
+        },
+        {
+          "passed": false,
+          "reason": "TypeError: descriptor 'append' for 'collections.deque' objects doesn't apply to a 'tuple' object",
+          "finish_reason": "stop",
+          "tokens": 3611
+        },
+        {
+          "passed": false,
+          "reason": "ValueError: too many values to unpack (expected 3)",
+          "finish_reason": "stop",
+          "tokens": 696
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/130",
+      "entry_point": "tri",
+      "n_samples": 4,
+      "n_passed": 0,
+      "pass_at_1": 0.0,
+      "any_passed": false,
+      "samples": [
+        {
+          "passed": false,
+          "reason": "truncated",
+          "finish_reason": "length",
+          "tokens": 8192
+        },
+        {
+          "passed": false,
+          "reason": "KeyError: 4",
+          "finish_reason": "stop",
+          "tokens": 952
+        },
+        {
+          "passed": false,
+          "reason": "AssertionError",
+          "finish_reason": "stop",
+          "tokens": 1047
+        },
+        {
+          "passed": false,
+          "reason": "IndexError: list index out of range",
+          "finish_reason": "stop",
+          "tokens": 2843
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/131",
+      "entry_point": "digits",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1170
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1108
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1913
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1373
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/132",
+      "entry_point": "is_nested",
+      "n_samples": 4,
+      "n_passed": 0,
+      "pass_at_1": 0.0,
+      "any_passed": false,
+      "samples": [
+        {
+          "passed": false,
+          "reason": "truncated",
+          "finish_reason": "length",
+          "tokens": 8192
+        },
+        {
+          "passed": false,
+          "reason": "truncated",
+          "finish_reason": "length",
+          "tokens": 8192
+        },
+        {
+          "passed": false,
+          "reason": "truncated",
+          "finish_reason": "length",
+          "tokens": 8192
+        },
+        {
+          "passed": false,
+          "reason": "truncated",
+          "finish_reason": "length",
+          "tokens": 8192
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/133",
+      "entry_point": "sum_squares",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1096
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3654
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 913
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 971
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/134",
+      "entry_point": "check_if_last_char_is_a_letter",
+      "n_samples": 4,
+      "n_passed": 2,
+      "pass_at_1": 0.5,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 4692
+        },
+        {
+          "passed": false,
+          "reason": "truncated",
+          "finish_reason": "length",
+          "tokens": 8192
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3046
+        },
+        {
+          "passed": false,
+          "reason": "truncated",
+          "finish_reason": "length",
+          "tokens": 8192
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/135",
+      "entry_point": "can_arrange",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1024
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1344
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1451
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1512
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/136",
+      "entry_point": "largest_smallest_integers",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1155
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1061
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1243
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 956
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/137",
+      "entry_point": "compare_one",
+      "n_samples": 4,
+      "n_passed": 3,
+      "pass_at_1": 0.75,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2045
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2523
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 416
+        },
+        {
+          "passed": false,
+          "reason": "AssertionError",
+          "finish_reason": "stop",
+          "tokens": 2682
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/138",
+      "entry_point": "is_equal_to_sum_even",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1559
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 910
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1692
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2318
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/139",
+      "entry_point": "special_factorial",
+      "n_samples": 4,
+      "n_passed": 3,
+      "pass_at_1": 0.75,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2102
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1737
+        },
+        {
+          "passed": false,
+          "reason": "truncated",
+          "finish_reason": "length",
+          "tokens": 8192
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3081
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/140",
+      "entry_point": "fix_spaces",
+      "n_samples": 4,
+      "n_passed": 1,
+      "pass_at_1": 0.25,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": false,
+          "reason": "AssertionError: This prints if this assert fails 3 (good for debugging!)",
+          "finish_reason": "stop",
+          "tokens": 5561
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3070
+        },
+        {
+          "passed": false,
+          "reason": "AssertionError: This prints if this assert fails 3 (good for debugging!)",
+          "finish_reason": "stop",
+          "tokens": 691
+        },
+        {
+          "passed": false,
+          "reason": "truncated",
+          "finish_reason": "length",
+          "tokens": 8192
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/141",
+      "entry_point": "file_name_check",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3228
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1903
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2140
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1722
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/142",
+      "entry_point": "sum_squares",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1461
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3544
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2364
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1715
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/143",
+      "entry_point": "words_in_sentence",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1602
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1442
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1906
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2101
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/144",
+      "entry_point": "simplify",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1661
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1572
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1567
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2598
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/145",
+      "entry_point": "order_by_points",
+      "n_samples": 4,
+      "n_passed": 0,
+      "pass_at_1": 0.0,
+      "any_passed": false,
+      "samples": [
+        {
+          "passed": false,
+          "reason": "truncated",
+          "finish_reason": "length",
+          "tokens": 8192
+        },
+        {
+          "passed": false,
+          "reason": "truncated",
+          "finish_reason": "length",
+          "tokens": 8192
+        },
+        {
+          "passed": false,
+          "reason": "truncated",
+          "finish_reason": "length",
+          "tokens": 8192
+        },
+        {
+          "passed": false,
+          "reason": "truncated",
+          "finish_reason": "length",
+          "tokens": 8192
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/146",
+      "entry_point": "specialFilter",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2403
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2184
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1696
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1631
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/147",
+      "entry_point": "get_max_triples",
+      "n_samples": 4,
+      "n_passed": 3,
+      "pass_at_1": 0.75,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 4669
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 7427
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1595
+        },
+        {
+          "passed": false,
+          "reason": "truncated",
+          "finish_reason": "length",
+          "tokens": 8192
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/148",
+      "entry_point": "bf",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2983
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2782
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2073
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2475
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/149",
+      "entry_point": "sorted_list_sum",
+      "n_samples": 4,
+      "n_passed": 3,
+      "pass_at_1": 0.75,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3404
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2775
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1934
+        },
+        {
+          "passed": false,
+          "reason": "truncated",
+          "finish_reason": "length",
+          "tokens": 8192
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/150",
+      "entry_point": "x_or_y",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1789
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2958
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1380
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3191
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/151",
+      "entry_point": "double_the_difference",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3809
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3469
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 4368
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1765
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/152",
+      "entry_point": "compare",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1094
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 922
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 969
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 764
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/153",
+      "entry_point": "Strongest_Extension",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 446
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2071
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 387
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 480
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/154",
+      "entry_point": "cycpattern_check",
+      "n_samples": 4,
+      "n_passed": 3,
+      "pass_at_1": 0.75,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2917
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3952
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3082
+        },
+        {
+          "passed": false,
+          "reason": "truncated",
+          "finish_reason": "length",
+          "tokens": 8192
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/155",
+      "entry_point": "even_odd_count",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 893
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 978
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 827
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 964
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/156",
+      "entry_point": "int_to_mini_roman",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2822
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1426
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2010
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2321
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/157",
+      "entry_point": "right_angle_triangle",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2796
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2462
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3495
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2835
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/158",
+      "entry_point": "find_max",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2492
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2093
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1915
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1797
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/159",
+      "entry_point": "eat",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 923
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1357
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 856
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1537
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/160",
+      "entry_point": "do_algebra",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 3442
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 6560
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 4162
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 7398
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/161",
+      "entry_point": "solve",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1533
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2013
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1156
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1362
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/162",
+      "entry_point": "string_to_md5",
+      "n_samples": 4,
+      "n_passed": 4,
+      "pass_at_1": 1.0,
+      "any_passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 965
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 687
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 2037
+        },
+        {
+          "passed": true,
+          "reason": "passed",
+          "finish_reason": "stop",
+          "tokens": 1010
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/163",
+      "entry_point": "generate_integers",
+      "n_samples": 4,
+      "n_passed": 0,
+      "pass_at_1": 0.0,
+      "any_passed": false,
+      "samples": [
+        {
+          "passed": false,
+          "reason": "AssertionError: Test 3",
+          "finish_reason": "stop",
+          "tokens": 4233
+        },
+        {
+          "passed": false,
+          "reason": "truncated",
+          "finish_reason": "length",
+          "tokens": 8192
+        },
+        {
+          "passed": false,
+          "reason": "truncated",
+          "finish_reason": "length",
+          "tokens": 8192
+        },
+        {
+          "passed": false,
+          "reason": "truncated",
+          "finish_reason": "length",
+          "tokens": 8192
+        }
+      ]
+    }
+  ]
+}
